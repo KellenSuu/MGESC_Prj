@@ -1,0 +1,143 @@
+{
+    "name": "HAL_FOC_Prj",
+    "target": "HAL_FOC_Prj",
+    "toolchain": "AC6",
+    "toolchainLocation": "d:\\DevelopSW\\Keil5\\ARM\\ARMCLANG",
+    "toolchainCfgFile": "c:\\Users\\Su\\.vscode\\extensions\\cl.eide-3.26.1\\res\\data\\models/arm.v6.model.json",
+    "buildMode": "fast|multhread",
+    "showRepathOnLog": true,
+    "threadNum": 16,
+    "rootDir": "c:\\Users\\Su\\Desktop\\HAL_FOC_Prj\\MDK-ARM",
+    "dumpPath": "build\\HAL_FOC_Prj",
+    "outDir": "build\\HAL_FOC_Prj",
+    "ram": 32768,
+    "rom": 131072,
+    "incDirs": [
+        "../Core/Inc",
+        "../Drivers/STM32G4xx_HAL_Driver/Inc",
+        "../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy",
+        "../Drivers/CMSIS/Device/ST/STM32G4xx/Include",
+        "../Drivers/CMSIS/Include",
+        "../Users",
+        ".cmsis/include",
+        "RTE/_HAL_FOC_Prj"
+    ],
+    "libDirs": [],
+    "defines": [
+        "USE_HAL_DRIVER",
+        "STM32G431xx"
+    ],
+    "sourceList": [
+        "../Core/Src/adc.c",
+        "../Core/Src/dma.c",
+        "../Core/Src/gpio.c",
+        "../Core/Src/main.c",
+        "../Core/Src/stm32g4xx_hal_msp.c",
+        "../Core/Src/stm32g4xx_it.c",
+        "../Core/Src/system_stm32g4xx.c",
+        "../Core/Src/tim.c",
+        "../Core/Src/usart.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc_ex.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cortex.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma_ex.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_exti.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_flash.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_flash_ex.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_flash_ramfunc.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_gpio.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr_ex.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.c",
+        "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_ll_adc.c",
+        "../Users/ADC_ex.c",
+        "../Users/APP.c",
+        "../Users/DeBug.c",
+        "../Users/FOC.c",
+        "../Users/IRQ.c",
+        "../Users/PID.c",
+        "../Users/PMSM.c",
+        "startup_stm32g431xx.s"
+    ],
+    "alwaysInBuildSources": [],
+    "sourceParams": {},
+    "options": {
+        "version": 3,
+        "afterBuildTasks": [
+            {
+                "name": "axf to elf",
+                "command": "axf2elf -d \"${ToolchainRoot}\" -i \"${OutDir}/${ProjectName}.axf\" -o \"${OutDir}/${ProjectName}.elf\" > \"${OutDir}/axf2elf.log\""
+            }
+        ],
+        "asm-compiler": {
+            "$use": "asm-auto",
+            "misc-controls": ""
+        },
+        "beforeBuildTasks": [],
+        "c/cpp-compiler": {
+            "language-c": "c99",
+            "language-cpp": "c++11",
+            "link-time-optimization": false,
+            "one-elf-section-per-function": true,
+            "optimization": "level-1",
+            "short-enums#wchar": true,
+            "warnings": "ac5-like-warnings"
+        },
+        "global": {
+            "output-debug-info": "enable",
+            "use-microLIB": false,
+            "microcontroller-cpu": "cortex-m4-sp",
+            "microcontroller-fpu": "cortex-m4-sp",
+            "microcontroller-float": "cortex-m4-sp",
+            "$arch-extensions": "",
+            "$clang-arch-extensions": "",
+            "$armlink-arch-extensions": ""
+        },
+        "linker": {
+            "$outputTaskExcludes": [
+                ".bin"
+            ],
+            "misc-controls": "--diag_suppress=L6329",
+            "output-format": "elf",
+            "ro-base": "",
+            "rw-base": "",
+            "xo-base": "",
+            "link-scatter": [
+                "c:/Users/Su/Desktop/HAL_FOC_Prj/MDK-ARM/build/HAL_FOC_Prj/HAL_FOC_Prj.sct"
+            ]
+        }
+    },
+    "env": {
+        "KEIL_OUTPUT_DIR": "HAL_FOC_Prj",
+        "workspaceFolder": "c:\\Users\\Su\\Desktop\\HAL_FOC_Prj\\MDK-ARM",
+        "workspaceFolderBasename": "MDK-ARM",
+        "OutDir": "c:\\Users\\Su\\Desktop\\HAL_FOC_Prj\\MDK-ARM\\build\\HAL_FOC_Prj",
+        "OutDirRoot": "build",
+        "OutDirBase": "build\\HAL_FOC_Prj",
+        "ProjectName": "HAL_FOC_Prj",
+        "ConfigName": "HAL_FOC_Prj",
+        "ProjectRoot": "c:\\Users\\Su\\Desktop\\HAL_FOC_Prj\\MDK-ARM",
+        "ExecutableName": "c:\\Users\\Su\\Desktop\\HAL_FOC_Prj\\MDK-ARM\\build\\HAL_FOC_Prj\\HAL_FOC_Prj",
+        "ChipPackDir": "",
+        "ChipName": "",
+        "SYS_Platform": "win32",
+        "SYS_DirSep": "\\",
+        "SYS_DirSeparator": "\\",
+        "SYS_PathSep": ";",
+        "SYS_PathSeparator": ";",
+        "SYS_EOL": "\r\n",
+        "EIDE_BUILDER_DIR": "c:\\Users\\Su\\.vscode\\extensions\\cl.eide-3.26.1\\res\\tools\\win32\\unify_builder",
+        "EIDE_BINARIES_VER": "12.1.1",
+        "EIDE_MSYS": "C:\\Users\\Su\\.eide\\bin\\builder\\msys\\bin",
+        "EIDE_PY3_CMD": "C:\\Users\\Su\\.eide\\bin\\python36\\python3.exe",
+        "ToolchainRoot": "d:\\DevelopSW\\Keil5\\ARM\\ARMCLANG"
+    },
+    "sysPaths": []
+}
