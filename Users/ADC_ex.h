@@ -37,18 +37,6 @@ typedef struct
 
 } ADC_CHxBUF_t;
 
-typedef struct
-{
-    uint16_t (*filter)(uint16_t, uint16_t, float);
-
-    uint16_t *raw;
-    uint16_t *filt;
-
-    float alpha;
-    float gain;
-    float offset;
-
-} ADC_CH_t;
 
 typedef struct
 {
@@ -58,15 +46,30 @@ typedef struct
     ADC_CHxBUF_t *pBuf;
     ADC_CHxBUF_t *pBuf_F;
 
-    ADC_CH_t IA;
-    ADC_CH_t IB;
-    ADC_CH_t IC;
-    ADC_CH_t IBUS;
+    float Alpha_Vref;
 
-    ADC_CH_t VBUS;
-    ADC_CH_t VA;
-    ADC_CH_t VB;
-    ADC_CH_t VC;
+    float Alpha_IBUS;
+    float Alpha_IA;
+    float Alpha_IB;
+    float Alpha_IC;
+    float Alpha_VBUS;
+    float Alpha_VA;
+    float Alpha_VB;
+    float Alpha_VC;
+
+    float K_IBUS;
+    float K_IA;
+    float K_IB;
+    float K_IC;
+    float K_VBUS;
+    float K_VA;
+    float K_VB;
+    float K_VC;
+    
+    float Offset_IBUS;
+    float Offset_IA;
+    float Offset_IB;
+    float Offset_IC;
 
 } ADC_Filter_t;
 
@@ -74,16 +77,16 @@ typedef struct
 {
     float Vref;
     float Vref_div2;
-    
+
+    float I_BUS;
     float I_U;
     float I_V;
     float I_W;
-    float I_BUS;
 
+    float U_BUS;
     float U_U;
     float U_V;
     float U_W;
-    float U_BUS;
 
 } ADC_Data_t;
 
@@ -98,12 +101,21 @@ extern ADC_Data_t xADC;
 // #define ALPHA_NUM 0.25f  // α = ALPHA_NUM / ALPHA_DEN
 
 /* I nternal functions -------------------------------------------------------*/
+void ADC_FilterInit(void);
 uint16_t Filter_Bypass(uint16_t in, uint16_t last, float alpha);
 uint16_t LPF_1st(uint16_t newVal, uint16_t lastFilteredVal, float Alpha);
-void ADC_FilterInit(ADC_Filter_t *f);
 
 /* Extern functions ---------------------------------------------------------*/
-void ADC_Init(ADC_Filter_t *ADCData);
-float ADC_GetActual(ADC_CH_t *ch, float Vref);
+void ADC_Init(ADC_Filter_t *ADC_F);
+float ADC_GetVref(void);
+float ADC_GetIBUS(float Offset);
+float ADC_GetIA(float Offset);
+float ADC_GetIB(float Offset);
+float ADC_GetIC(float Offset);
+float ADC_GetVBUS(void);
+float ADC_GetVA(void);
+float ADC_GetVB(void);
+float ADC_GetVC(void);
+
 
 #endif

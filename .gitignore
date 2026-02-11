@@ -1,0 +1,16 @@
+# 忽略所有的 .obj 文件
+*.o
+*.d
+*.crf
+*.htm
+*.inp
+*.sct
+*.dep
+*.log
+*.Inp
+*.map
+*.axf
+
+# 忽略 Keil 界面布局文件
+*.uvgui.*
+*.uvguix.*

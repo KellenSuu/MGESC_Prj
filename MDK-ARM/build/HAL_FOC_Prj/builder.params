@@ -1,9 +1,9 @@
 {
     "name": "HAL_FOC_Prj",
     "target": "HAL_FOC_Prj",
-    "toolchain": "AC6",
-    "toolchainLocation": "d:\\DevelopSW\\Keil5\\ARM\\ARMCLANG",
-    "toolchainCfgFile": "c:\\Users\\Su\\.vscode\\extensions\\cl.eide-3.26.1\\res\\data\\models/arm.v6.model.json",
+    "toolchain": "AC5",
+    "toolchainLocation": "D:\\DevelopSW\\Keil5\\ARM\\ARM_Compiler_5.06u7",
+    "toolchainCfgFile": "c:\\Users\\Su\\.vscode\\extensions\\cl.eide-3.26.1\\res\\data\\models/arm.v5.model.json",
     "buildMode": "fast|multhread",
     "showRepathOnLog": true,
     "threadNum": 16,
@@ -58,41 +58,34 @@
         "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.c",
         "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_ll_adc.c",
         "../Users/ADC_ex.c",
+        "../Users/ADC_ex.c",
+        "../Users/APP.c",
         "../Users/APP.c",
         "../Users/DeBug.c",
+        "../Users/DeBug.c",
+        "../Users/FOC.c",
         "../Users/FOC.c",
         "../Users/IRQ.c",
         "../Users/PID.c",
+        "../Users/PID.c",
+        "../Users/PMSM.c",
         "../Users/PMSM.c",
         "startup_stm32g431xx.s"
     ],
     "alwaysInBuildSources": [],
     "sourceParams": {},
     "options": {
-        "version": 3,
+        "version": 4,
+        "beforeBuildTasks": [],
         "afterBuildTasks": [
             {
                 "name": "axf to elf",
                 "command": "axf2elf -d \"${ToolchainRoot}\" -i \"${OutDir}/${ProjectName}.axf\" -o \"${OutDir}/${ProjectName}.elf\" > \"${OutDir}/axf2elf.log\""
             }
         ],
-        "asm-compiler": {
-            "$use": "asm-auto",
-            "misc-controls": ""
-        },
-        "beforeBuildTasks": [],
-        "c/cpp-compiler": {
-            "language-c": "c99",
-            "language-cpp": "c++11",
-            "link-time-optimization": false,
-            "one-elf-section-per-function": true,
-            "optimization": "level-1",
-            "short-enums#wchar": true,
-            "warnings": "ac5-like-warnings"
-        },
         "global": {
-            "output-debug-info": "enable",
             "use-microLIB": false,
+            "output-debug-info": "enable",
             "microcontroller-cpu": "cortex-m4-sp",
             "microcontroller-fpu": "cortex-m4-sp",
             "microcontroller-float": "cortex-m4-sp",
@@ -100,15 +93,19 @@
             "$clang-arch-extensions": "",
             "$armlink-arch-extensions": ""
         },
+        "c/cpp-compiler": {
+            "optimization": "level-0",
+            "one-elf-section-per-function": true,
+            "c99-mode": true,
+            "C_FLAGS": "--diag_suppress=1 --diag_suppress=1295",
+            "CXX_FLAGS": "--diag_suppress=1 --diag_suppress=1295"
+        },
+        "asm-compiler": {},
         "linker": {
             "$outputTaskExcludes": [
                 ".bin"
             ],
-            "misc-controls": "--diag_suppress=L6329",
             "output-format": "elf",
-            "ro-base": "",
-            "rw-base": "",
-            "xo-base": "",
             "link-scatter": [
                 "c:/Users/Su/Desktop/HAL_FOC_Prj/MDK-ARM/build/HAL_FOC_Prj/HAL_FOC_Prj.sct"
             ]
@@ -137,7 +134,7 @@
         "EIDE_BINARIES_VER": "12.1.1",
         "EIDE_MSYS": "C:\\Users\\Su\\.eide\\bin\\builder\\msys\\bin",
         "EIDE_PY3_CMD": "C:\\Users\\Su\\.eide\\bin\\python36\\python3.exe",
-        "ToolchainRoot": "d:\\DevelopSW\\Keil5\\ARM\\ARMCLANG"
+        "ToolchainRoot": "D:\\DevelopSW\\Keil5\\ARM\\ARM_Compiler_5.06u7"
     },
     "sysPaths": []
 }

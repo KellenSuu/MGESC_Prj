@@ -8,42 +8,55 @@
 
 void Motor_Init(void)
 {
+    FOC_Init();
+    
+    // ADC配置
     ADC_Init(&xADCF);
-
     HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);
+
+    // PWM配置
+    HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
+    HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_1);
+    HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_2);
+    HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_2);
+    HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_3);
+    HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_3);
+    
 
 }
 
-
 void Motor_Run(void)
 {
-
     xADCF.pBuf->IA = ADC1->JDR1;
     xADCF.pBuf->IB = ADC2->JDR1;
-    xADC.I_BUS = ADC_GetActual(&xADCF.IBUS, 3.3f);
-    xADC.U_BUS = ADC_GetActual(&xADCF.VBUS, 3.3f);
-    xADC.I_U   = ADC_GetActual(&xADCF.IA,   3.3f);
-    xADC.I_V   = ADC_GetActual(&xADCF.IB,   3.3f);
+
+    xADC.Vref = ADC_GetVref();
+    xADC.Vref_div2 = xADC.Vref / 2.0f;
+    xADC.I_BUS = ADC_GetIBUS(xADCF.Offset_IBUS);
+    xADC.I_U   = ADC_GetIA(xADCF.Offset_IA);
+    xADC.I_V   = ADC_GetIB(xADCF.Offset_IB);
     xADC.I_W   = xADC.I_BUS - xADC.I_U - xADC.I_V;
-    xADC.U_U   = ADC_GetActual(&xADCF.VA,   3.3f);
-    xADC.U_V   = ADC_GetActual(&xADCF.VB,   3.3f);
-    xADC.U_W   = ADC_GetActual(&xADCF.VC,   3.3f);
+    xADC.U_BUS = ADC_GetVBUS();
+    xADC.U_U   = ADC_GetVA();
+    xADC.U_V   = ADC_GetVB();
+    xADC.U_W   = ADC_GetVC();
 
-    // // 强拖
-    // static float theta;
-    // theta += 0.005f;
-    // if (theta >= 2 * PI)
-    //     theta -= 2 * PI;
-    // else if (theta <= 0)
-    //     theta += 2 * PI;
-    // // rtX.theta = theta;
 
-    // // 调用FOC
-    // FOC_Run();
+    // 强拖
+    static float theta;
+    theta += 0.005f;
+    if (theta > 2 * PI)
+        theta -= 2 * PI;
+    else if (theta < 0)
+        theta += 2 * PI;
+    X.Theta = theta;
 
-    // // 驱动电机
-    // TIM1->CCR1 = xPWM.Tcmp1;
-    // TIM1->CCR2 = xPWM.Tcmp2;
-    // TIM1->CCR3 = xPWM.Tcmp3;
+    // 调用 FOC
+    FOC_Run();
+
+    // 驱动电机
+    TIM1->CCR1 = xPWM.Tcmp1;
+    TIM1->CCR2 = xPWM.Tcmp2;
+    TIM1->CCR3 = xPWM.Tcmp3;
 }
 

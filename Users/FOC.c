@@ -1,69 +1,97 @@
 #include "main.h"
 #include "FOC.h"
+#include "math.h"
+#include "ADC_ex.h"
 
+Transf_Cos_Sin_t xTransf_Cos_Sin;
+Vol_DQ_t xVol_DQ;
 Vol_AlphaBeta_t xVol_AlphaBeta;
 TIM_PWM_Cmp_t xPWM;
+ExtX_t X;
 
-void FOC_Run()
+
+void FOC_Init(void)
 {
+    X.Tpwm = 8400 * 2;
+    xVol_DQ.Ud = 0.0f;
+    xVol_DQ.Uq = 1.0f;
 
 }
 
-void SVPWM_Calc(float V_alpha, float V_beta, float Udc, float Ts)
+void FOC_Run()
+{
+    Angle_To_Con_Sin(X.Theta, &xTransf_Cos_Sin);        // 计算三角函数
+    Rev_Park_Transf(xVol_DQ, xTransf_Cos_Sin, &xVol_AlphaBeta); // 反Park变换
+    SVPWM_Calc(xVol_AlphaBeta, 15.0f, X.Tpwm);    // SVPWM
+}
+
+void Angle_To_Con_Sin(float angle, Transf_Cos_Sin_t* cos_sin)
+{
+    cos_sin->Cos = cosf(angle);
+    cos_sin->Sin = sinf(angle);
+}
+
+void Rev_Park_Transf(Vol_DQ_t U_dq, Transf_Cos_Sin_t cos_sin, Vol_AlphaBeta_t* U_ab)
+{
+    U_ab->Ualpha = cos_sin.Cos * U_dq.Ud - cos_sin.Sin * U_dq.Uq;
+    U_ab->Ubeta = cos_sin.Sin * U_dq.Ud + cos_sin.Cos * U_dq.Uq;
+}
+
+void SVPWM_Calc(Vol_AlphaBeta_t U_ab, float Udc, float Tpwm)
 {
     int sector;
     float Tx, Ty, T, Ta, Tb, Tc;
 
-    //
+    // 矢量扇区选择 (N=4C+2B+A)
     sector = 0;
-    if (V_beta > 0.0f)
+    if (U_ab.Ubeta > 0.0f)
         sector = 1;
-    if ((sqrt3_div_2 * V_alpha - 0.5f * V_beta) > 0.0f)
+    if ((sqrt3 * U_ab.Ualpha - U_ab.Ubeta) / 2.0f > 0.0f)
         sector += 2;
-    if ((-sqrt3_div_2 * V_alpha - V_beta) > 0.0f)
+    if ((-sqrt3 * U_ab.Ualpha - U_ab.Ubeta) / 2.0f > 0.0f)
         sector += 4;
     
-    // 
+    // 计算失量作用时间
     switch (sector)
     {
     case 1:
-        Tx = (sqrt3 * Ts / Udc) * (-sqrt3_div_2 * V_alpha + 0.5f * V_beta); // Z
-        Ty = (sqrt3 * Ts / Udc) * (sqrt3_div_2 * V_alpha + 0.5f * V_beta);  // Y
+        Tx = (-1.5f * U_ab.Ualpha + sqrt3_div_2 * U_ab.Ubeta) * (Tpwm / Udc);  // Z
+        Ty = (1.5f * U_ab.Ualpha + sqrt3_div_2 * U_ab.Ubeta) * (Tpwm / Udc);   // Y
         break;
     case 2:
-        Tx = (sqrt3 * Ts / Udc) * (sqrt3_div_2 * V_alpha + 0.5f * V_beta);  // Y
-        Ty = -(sqrt3 * Ts * V_beta / Udc);                                  // -X
+        Tx = (1.5f * U_ab.Ualpha + sqrt3_div_2 * U_ab.Ubeta) * (Tpwm / Udc);   // Y
+        Ty = -(sqrt3 * U_ab.Ubeta) * (Tpwm / Udc);                             // -X
         break;
     case 3:
-        Tx = -(sqrt3 * Ts / Udc) * (-sqrt3_div_2 * V_alpha + 0.5f * V_beta); // -Z
-        Ty = (sqrt3 * Ts * V_beta / Udc);                                    // X
+        Tx = -(-1.5f * U_ab.Ualpha + sqrt3_div_2 * U_ab.Ubeta) * (Tpwm / Udc); // -Z
+        Ty = (sqrt3 * U_ab.Ubeta) * (Tpwm / Udc);                              // X
         break;
     case 4:
-        Tx = -(sqrt3 * Ts * V_beta / Udc);                                  // -X
-        Ty = (sqrt3 * Ts / Udc) * (-sqrt3_div_2 * V_alpha + 0.5f * V_beta); // Z
+        Tx = -(sqrt3 * U_ab.Ubeta) * (Tpwm / Udc);                             // -X
+        Ty = (-1.5f * U_ab.Ualpha + sqrt3_div_2 * U_ab.Ubeta) * (Tpwm / Udc);  // Z
         break;
     case 5:
-        Tx = (sqrt3 * Ts * V_beta / Udc);                                    // X
-        Ty = -(sqrt3 * Ts / Udc) * (sqrt3_div_2 * V_alpha + 0.5f * V_beta);  // -Y
+        Tx = (sqrt3 * U_ab.Ubeta) * (Tpwm / Udc);                              // X
+        Ty = -(1.5f * U_ab.Ualpha + sqrt3_div_2 * U_ab.Ubeta) * (Tpwm / Udc);  // -Y
         break;
     default:  // 6
-        Tx = -(sqrt3 * Ts / Udc) * (sqrt3_div_2 * V_alpha + 0.5f * V_beta);  // -Y
-        Ty = -(sqrt3 * Ts / Udc) * (-sqrt3_div_2 * V_alpha + 0.5f * V_beta); // -Z
+        Tx = -(1.5f * U_ab.Ualpha + sqrt3_div_2 * U_ab.Ubeta) * (Tpwm / Udc);  // -Y
+        Ty = -(-1.5f * U_ab.Ualpha + sqrt3_div_2 * U_ab.Ubeta) * (Tpwm / Udc); // -Z
         break;
     }
     
     // 过调制
     T = Tx + Ty;
-    if (T > Ts)
+    if (T > Tpwm)
     {
         Tx /= T;
         Ty /= T;
     }
 
     // 扇区切换时间点
-    Ta = (Ts - Tx - Ty) / 4.0f;
-    Tb = Ta + Tx / 2.0f;
-    Tc = Tb + Ty / 2.0f;
+    Ta = (Tpwm - Tx - Ty) / 4.0f;
+    Tb = Tx / 2.0f + Ta;
+    Tc = Ty / 2.0f + Tb;
 
     // 
     switch (sector)

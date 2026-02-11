@@ -15,10 +15,12 @@ void ADC_Init(ADC_Filter_t *ADC_F)
     // 校准 ADC2
     if (HAL_ADCEx_Calibration_Start(&hadc2, ADC_SINGLE_ENDED) != HAL_OK)
         Error_Handler();
-        
-    if (HAL_ADCEx_InjectedStart_IT(&hadc2) != HAL_OK)    // 启动 ADC1注入组转换
+
+    // 启动 ADC1注入组转换
+    if (HAL_ADCEx_InjectedStart_IT(&hadc2) != HAL_OK)
         Error_Handler();
-    if (HAL_ADCEx_InjectedStart_IT(&hadc1) != HAL_OK)    // 启动 ADC2注入组转换
+    // 启动 ADC2注入组转换
+    if (HAL_ADCEx_InjectedStart_IT(&hadc1) != HAL_OK)
         Error_Handler();
 
     // 启动 ADC1常规组转换
@@ -28,98 +30,100 @@ void ADC_Init(ADC_Filter_t *ADC_F)
     if (HAL_ADC_Start_DMA(&hadc2, (uint32_t *)ADC_F->Buf + ADC1_RGLBUF_SIZE, ADC2_RGLBUF_SIZE) != HAL_OK)
         Error_Handler();
 
-    ADC_FilterInit(ADC_F);
+    ADC_FilterInit();
 }
 
 /**
  * @brief 
  */
-void ADC_FilterInit(ADC_Filter_t *f)
+void ADC_FilterInit(void)
 {
-    f->pBuf   = (ADC_CHxBUF_t *)f->Buf;
-    f->pBuf_F = (ADC_CHxBUF_t *)f->Buf_F;
+    xADCF.Alpha_Vref = 0.3f;
 
-    f->IA.raw    = &f->pBuf->IC;
-    f->IA.filt   = &f->pBuf_F->IA;
-    f->IA.filter = LPF_1st;
-    f->IA.alpha  = 0.3f;
-    f->IA.gain   = 10.0f;
-    f->IA.offset = -1.66f;
+    xADCF.Alpha_IBUS = 0.3f;
+    xADCF.Alpha_IA   = 0.3f;
+    xADCF.Alpha_IB   = 0.3f;
+    xADCF.Alpha_IC   = 0.3f;
+    xADCF.Alpha_VBUS = 0.3f;
+    xADCF.Alpha_VA   = 0.3f;
+    xADCF.Alpha_VB   = 0.3f;
+    xADCF.Alpha_VC   = 0.3f;
 
-    f->IB.raw    = &f->pBuf->IB;
-    f->IB.filt   = &f->pBuf_F->IB;
-    f->IB.filter = LPF_1st;
-    f->IB.alpha  = 0.3f;
-    f->IB.gain   = 10.0f;
-    f->IB.offset = -1.66f;
+    xADCF.K_IBUS = 10.0f;
+    xADCF.K_IA   = 10.0f;
+    xADCF.K_IB   = 10.0f;
+    xADCF.K_IC   = 10.0f;
+    xADCF.K_VBUS = 16.0f;
+    xADCF.K_VA   = 16.0f;
+    xADCF.K_VB   = 16.0f;
+    xADCF.K_VC   = 16.0f;
 
-    f->IC.raw    = &f->pBuf->IC;
-    f->IC.filt   = &f->pBuf_F->IC;
-    f->IC.filter = LPF_1st;
-    f->IC.alpha  = 0.3f;
-    f->IC.gain   = 10.0f;
-    f->IC.offset = -1.66f;
+    xADCF.Offset_IBUS = -1.708f;
+    xADCF.Offset_IA = -1.6859f;
+    xADCF.Offset_IB = -1.679f;
+    xADCF.Offset_IC = -1.706f;
 
-    f->IBUS.raw    = &f->pBuf->IBUS;
-    f->IBUS.filt   = &f->pBuf_F->IBUS;
-    f->IBUS.filter = LPF_1st;
-    f->IBUS.alpha  = 0.2f;
-    f->IBUS.gain   = 10.0f;
-    f->IBUS.offset = -1.66f;
-
-    f->VBUS.raw    = &f->pBuf->VBUS;
-    f->VBUS.filt   = &f->pBuf_F->VBUS;
-    f->VBUS.filter = LPF_1st;
-    f->VBUS.alpha  = 0.2f;
-    f->VBUS.gain   = 16.0f;
-    f->VBUS.offset = 0.0f;
-
-    f->VA.raw    = &f->pBuf->VA;
-    f->VA.filt   = &f->pBuf_F->VA;
-    f->VA.filter = LPF_1st;
-    f->VA.alpha  = 0.3f;
-    f->VA.gain   = 16.0f;
-    f->VA.offset = 0.0f;
-
-    f->VB.raw    = &f->pBuf->VB;
-    f->VB.filt   = &f->pBuf_F->VB;
-    f->VB.filter = LPF_1st;
-    f->VB.alpha  = 0.3f;
-    f->VB.gain   = 16.0f;
-    f->VB.offset = 0.0f;
-
-    f->VC.raw    = &f->pBuf->VC;
-    f->VC.filt   = &f->pBuf_F->VC;
-    f->VC.filter = LPF_1st;
-    f->VC.alpha  = 0.3f;
-    f->VC.gain   = 16.0f;
-    f->VC.offset = 0.0f;
+    xADCF.pBuf = (ADC_CHxBUF_t *)xADCF.Buf;
+    xADCF.pBuf_F = (ADC_CHxBUF_t *)xADCF.Buf_F;
 }
 
-// /**
-//  * @brief 获取 Vref
-//  */
-// float ADC_GetVref(void)
-// {
-//     u16 vrefint_cal = *VREFINT_CAL_ADDR;
-//     xADC.pBuf_F->Vref = FirstOrderLagFilter((u16)xADC.pBuf->Vref, (u16)xADC.pBuf_FL->Vref,xADC.Alpha_Vref);
-//     xADC.pBuf_FL->Vref = xADC.pBuf_F->Vref; // 更新滤波器的上一个值
-//     float Vref = 3.0f * (float)vrefint_cal / (float)xADC.pBuf_F->Vref; // 3.0f 为出厂校准值
-//     return Vref;
-// }
+/**
+ * @brief 获取 Vref
+ */
+float ADC_GetVref(void)
+{
+    uint16_t vrefint_cal = *VREFINT_CAL_ADDR;
+    xADCF.pBuf_F->Vref = LPF_1st(xADCF.pBuf->Vref, xADCF.pBuf_F->Vref,xADCF.Alpha_Vref);
+    return 3.0f * (float)vrefint_cal / (float)xADCF.pBuf_F->Vref; // 3.0f 为出厂校准值
+}
 
 /**
  * @brief 
  */
-float ADC_GetActual(ADC_CH_t *ch, float Vref)
+float ADC_GetIBUS(float Offset)
 {
-    if (ch->filter)
-        *ch->filt = ch->filter(*ch->raw, *ch->filt, ch->alpha);
-    else
-        *ch->filt = *ch->raw;
-    float Vadc = (*ch->filt) * Vref / 4095.0f + ch->offset;
-    return Vadc * ch->gain;
+    xADCF.pBuf_F->IBUS = LPF_1st(xADCF.pBuf->IBUS, xADCF.pBuf_F->IBUS, xADCF.Alpha_IBUS);
+    return ((float)xADCF.pBuf_F->IBUS * xADC.Vref / 4095.0f + Offset) * xADCF.K_IBUS;
 }
+float ADC_GetIA(float Offset)
+{
+    xADCF.pBuf_F->IA = LPF_1st(xADCF.pBuf->IA, xADCF.pBuf_F->IA, xADCF.Alpha_IA);
+    return ((float)xADCF.pBuf_F->IA * xADC.Vref / 4095.0f + Offset) * xADCF.K_IA;
+}
+float ADC_GetIB(float Offset)
+{
+    xADCF.pBuf_F->IB = LPF_1st(xADCF.pBuf->IB, xADCF.pBuf_F->IB, xADCF.Alpha_IB);
+    return ((float)xADCF.pBuf_F->IB * xADC.Vref / 4095.0f + Offset) * xADCF.K_IB;
+}
+float ADC_GetIC(float Offset)
+{
+    xADCF.pBuf_F->IC = LPF_1st(xADCF.pBuf->IC, xADCF.pBuf_F->IC, xADCF.Alpha_IC);
+    return ((float)xADCF.pBuf_F->IC * xADC.Vref / 4095.0f + Offset) * xADCF.K_IC;
+}
+/**
+ * @brief 
+ */
+float ADC_GetVBUS(void)
+{
+    xADCF.pBuf_F->VBUS = LPF_1st(xADCF.pBuf->VBUS, xADCF.pBuf_F->VBUS, xADCF.Alpha_VBUS);
+    return ((float)xADCF.pBuf_F->VBUS * xADC.Vref / 4095.0f) * xADCF.K_VBUS;
+}
+float ADC_GetVA(void)
+{
+    xADCF.pBuf_F->VA = LPF_1st(xADCF.pBuf->VA, xADCF.pBuf_F->VA, xADCF.Alpha_VA);
+    return ((float)xADCF.pBuf_F->VA * xADC.Vref / 4095.0f) * xADCF.K_VA;
+}
+float ADC_GetVB(void)
+{
+    xADCF.pBuf_F->VB = LPF_1st(xADCF.pBuf->VB, xADCF.pBuf_F->VB, xADCF.Alpha_VB);
+    return ((float)xADCF.pBuf_F->VB * xADC.Vref / 4095.0f) * xADCF.K_VB;
+}
+float ADC_GetVC(void)
+{
+    xADCF.pBuf_F->VC = LPF_1st(xADCF.pBuf->VC, xADCF.pBuf_F->VC, xADCF.Alpha_VC);
+    return ((float)xADCF.pBuf_F->VC * xADC.Vref / 4095.0f) * xADCF.K_VC;
+}
+
 
 /**
  * @brief 

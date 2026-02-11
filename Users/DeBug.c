@@ -45,8 +45,8 @@ FILE __stdout;
 /* MDK下需要重定义fputc函数, printf函数最终会通过调用fputc输出字符串到串口 */
 int fputc(int ch, FILE *f)
 {
-    while (!(USART1->ISR & USART_ISR_TXE));               /* 等待上一个字符发送完成 */
+    while (!(USART3->ISR & USART_ISR_TXE));               /* 等待上一个字符发送完成 */
     
-    USART1->TDR = (uint8_t)ch;                       /* 将要发送的字符 ch 写入到DR寄存器 */
+    USART3->TDR = (uint8_t)ch;                       /* 将要发送的字符 ch 写入到DR寄存器 */
     return ch;
 }
