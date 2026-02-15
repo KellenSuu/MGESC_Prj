@@ -3,41 +3,78 @@
 #include "math.h"
 #include "ADC_ex.h"
 
+ExtX_t xExtX;
 Transf_Cos_Sin_t xTransf_Cos_Sin;
-Vol_DQ_t xVol_DQ;
-Vol_AlphaBeta_t xVol_AlphaBeta;
+V_DQ_t xV_DQ;
+V_AlphaBeta_t xV_AlphaBeta;
+I_AlphaBeta_t xI_AlphaBeta;
+I_UVW_t xI_uvm;
 TIM_PWM_Cmp_t xPWM;
-ExtX_t X;
-
 
 void FOC_Init(void)
 {
-    X.Tpwm = 8400 * 2;
-    xVol_DQ.Ud = 0.0f;
-    xVol_DQ.Uq = 1.0f;
+    xExtX.Tpwm = 8400 * 2;
+    xExtX.Vbus = 24.0f;
+    xV_DQ.Ud = 0.0f;
+    xV_DQ.Uq = 1.0f;
 
 }
 
-void FOC_Run()
-{
-    Angle_To_Con_Sin(X.Theta, &xTransf_Cos_Sin);        // 计算三角函数
-    Rev_Park_Transf(xVol_DQ, xTransf_Cos_Sin, &xVol_AlphaBeta); // 反Park变换
-    SVPWM_Calc(xVol_AlphaBeta, 15.0f, X.Tpwm);    // SVPWM
-}
-
-void Angle_To_Con_Sin(float angle, Transf_Cos_Sin_t* cos_sin)
+/**
+ * @brief 
+ * 
+ * @param angle 
+ * @param cos_sin 
+ */
+void angle_to_con_sin(float angle, Transf_Cos_Sin_t* cos_sin)
 {
     cos_sin->Cos = cosf(angle);
     cos_sin->Sin = sinf(angle);
 }
 
-void Rev_Park_Transf(Vol_DQ_t U_dq, Transf_Cos_Sin_t cos_sin, Vol_AlphaBeta_t* U_ab)
+/**
+ * @brief PARK反变换 直流变交流
+ * @param U_dq 
+ * @param cos_sin 
+ * @param U_ab 
+ */
+void rev_park_transf(V_DQ_t U_dq, Transf_Cos_Sin_t cos_sin, V_AlphaBeta_t* U_ab)
 {
     U_ab->Ualpha = cos_sin.Cos * U_dq.Ud - cos_sin.Sin * U_dq.Uq;
     U_ab->Ubeta = cos_sin.Sin * U_dq.Ud + cos_sin.Cos * U_dq.Uq;
 }
 
-void SVPWM_Calc(Vol_AlphaBeta_t U_ab, float Udc, float Tpwm)
+/**
+ * @brief Clarke变换 由三相互差120度变换到两相互差90度
+ * @param I_uvw 
+ * @param I_alpha_beta 
+ */
+void clarke_transform(I_UVW_t I_uvw, I_AlphaBeta_t *I_alpha_beta)
+{
+    I_alpha_beta->Ialpha = I_uvw.Iu;
+    I_alpha_beta->Ibeta  = (I_uvw.Iu + I_uvw.Iv * 2.0f) * sqrt3_div_3;
+}
+
+/**
+ * @brief PARK变换 交流变直流
+ * @param I_alpha_beta 
+ * @param cos_sin 
+ * @param I_dq 
+ */
+void park_transform(I_AlphaBeta_t I_alpha_beta, Transf_Cos_Sin_t cos_sin, I_DQ_t *I_dq)
+{
+    I_dq->Id = I_alpha_beta.Ialpha * cos_sin.Cos + I_alpha_beta.Ibeta * cos_sin.Sin;
+    I_dq->Iq = I_alpha_beta.Ibeta * cos_sin.Cos - I_alpha_beta.Ialpha * cos_sin.Sin;
+}
+
+/**
+ * @brief 
+ * 
+ * @param U_ab 
+ * @param Udc 
+ * @param Tpwm 
+ */
+void SVPWM_Calc(V_AlphaBeta_t U_ab, float Udc, float Tpwm)
 {
     int sector;
     float Tx, Ty, T, Ta, Tb, Tc;
@@ -128,3 +165,23 @@ void SVPWM_Calc(Vol_AlphaBeta_t U_ab, float Udc, float Tpwm)
         break;
     }
 }
+
+
+/**
+ * @brief 
+ * 
+ */
+void FOC_Run(void)
+{
+    // 反馈
+    xI_uvm.Iu = xADC.I_U;
+    xI_uvm.Iv = xADC.I_V;
+    xI_uvm.Iw = xADC.I_W;
+    clarke_transform(xI_uvm, &xI_AlphaBeta);
+
+    // 正向
+    angle_to_con_sin(xExtX.Theta, &xTransf_Cos_Sin);        // 计算三角函数
+    rev_park_transf(xV_DQ, xTransf_Cos_Sin, &xV_AlphaBeta); // 反Park变换
+    SVPWM_Calc(xV_AlphaBeta, xExtX.Vbus, xExtX.Tpwm);            // SVPWM
+}
+

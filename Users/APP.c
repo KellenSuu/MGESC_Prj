@@ -22,7 +22,6 @@ void APP_Work(void)
 
 void DEBUG(void)
 {
-    printf("%.3f,%d,%d,%d\n", X.Theta,(int)xPWM.Tcmp1, (int)xPWM.Tcmp2, (int)xPWM.Tcmp3);
     
 }
 

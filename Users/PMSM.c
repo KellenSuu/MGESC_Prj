@@ -44,12 +44,12 @@ void Motor_Run(void)
 
     // 强拖
     static float theta;
-    theta += 0.005f;
+    theta += 0.01f;
     if (theta > 2 * PI)
         theta -= 2 * PI;
     else if (theta < 0)
         theta += 2 * PI;
-    X.Theta = theta;
+    xExtX.Theta = theta;
 
     // 调用 FOC
     FOC_Run();

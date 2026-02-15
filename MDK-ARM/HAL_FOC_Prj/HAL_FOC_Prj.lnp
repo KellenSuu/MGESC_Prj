@@ -13,7 +13,6 @@
 "hal_foc_prj\debug.o"
 "hal_foc_prj\pid.o"
 "hal_foc_prj\foc.o"
-"hal_foc_prj\irq.o"
 "hal_foc_prj\pmsm.o"
 "hal_foc_prj\adc_ex.o"
 "hal_foc_prj\stm32g4xx_hal_adc.o"

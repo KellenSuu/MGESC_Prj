@@ -928,6 +928,8 @@ void HAL_CRYP_ProcessSuspend(CRYP_HandleTypeDef *hcryp)
   hcryp->SuspendRequest = HAL_CRYP_SUSPEND;
 }
 
+
+
 /**
   * @brief  CRYP processing suspension and peripheral internal parameters storage.
   * @param  hcryp pointer to a CRYP_HandleTypeDef structure that contains
@@ -1872,23 +1874,23 @@ void HAL_CRYP_IRQHandler(CRYP_HandleTypeDef *hcryp)
   uint32_t itflag   = hcryp->Instance->SR;
 
   /* Check if error occurred */
-  if ((itsource & CRYP_IT_ERRIE) == CRYP_IT_ERRIE)
+  if ((itsource & CRYP_IT_ERRIE) != RESET)
   {
     /* If write Error occurred */
-    if ((itflag & CRYP_IT_WRERR) == CRYP_IT_WRERR)
+    if ((itflag & CRYP_IT_WRERR) != RESET)
     {
       hcryp->ErrorCode |= HAL_CRYP_ERROR_WRITE;
     }
     /* If read Error occurred */
-    if ((itflag & CRYP_IT_RDERR) == CRYP_IT_RDERR)
+    if ((itflag & CRYP_IT_RDERR) != RESET)
     {
       hcryp->ErrorCode |= HAL_CRYP_ERROR_READ;
     }
   }
 
-  if ((itflag & CRYP_IT_CCF) == CRYP_IT_CCF)
+  if ((itflag & CRYP_IT_CCF) != RESET)
   {
-    if ((itsource & CRYP_IT_CCFIE) == CRYP_IT_CCFIE)
+    if ((itsource & CRYP_IT_CCFIE) != RESET)
     {
       /* Clear computation complete flag */
       __HAL_CRYP_CLEAR_FLAG(hcryp, CRYP_CCF_CLEAR);
