@@ -32,7 +32,10 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "APP.h"
+#include "AppTask.h"
+#include "AppStateMachine.h"
+#include "mc_task.h"
+#include "HwIsr.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -111,16 +114,21 @@ int main(void)
   MX_TIM6_Init();
   MX_CORDIC_Init();
   MX_CRC_Init();
+  MX_TIM4_Init();
   /* USER CODE BEGIN 2 */
-
+  HAL_NVIC_DisableIRQ(EXTI0_IRQn);
+  HAL_Delay(10);
+  AppStateMachine_init();
+  AppTask_Init();
+  MC_Peripheral_Start();
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  APP_Init();
+
   while (1)
   {
-    APP_Work();
+    MC_AppTask_Running();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

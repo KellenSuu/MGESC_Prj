@@ -31,12 +31,45 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include <stdbool.h>
+#include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
 /* USER CODE BEGIN ET */
+typedef int32_t  s32;
+typedef int16_t  s16;
+typedef int8_t   s8;
 
+typedef const int32_t sc32;  /*!< Read Only */
+typedef const int16_t sc16;  /*!< Read Only */
+typedef const int8_t  sc8;   /*!< Read Only */
+
+typedef __IO int32_t  vs32;
+typedef __IO int16_t  vs16;
+typedef __IO int8_t   vs8;
+
+typedef __I int32_t vsc32;  /*!< Read Only */
+typedef __I int16_t vsc16;  /*!< Read Only */
+typedef __I int8_t  vsc8;   /*!< Read Only */
+
+typedef uint32_t u32;
+typedef uint16_t u16;
+typedef uint8_t  u8;
+
+typedef const uint32_t uc32;  /*!< Read Only */
+typedef const uint16_t uc16;  /*!< Read Only */
+typedef const uint8_t  uc8;   /*!< Read Only */
+
+typedef __IO uint32_t vu32;
+typedef __IO uint16_t vu16;
+typedef __IO uint8_t  vu8;
+
+typedef __I uint32_t vuc32;  /*!< Read Only */
+typedef __I uint16_t vuc16;  /*!< Read Only */
+typedef __I uint8_t  vuc8;   /*!< Read Only */
 /* USER CODE END ET */
 
 /* Exported constants --------------------------------------------------------*/
@@ -69,10 +102,10 @@ void Error_Handler(void);
 #define LED2_GPIO_Port GPIOC
 #define LED3_Pin GPIO_PIN_15
 #define LED3_GPIO_Port GPIOC
-#define ADC2_IN6_VA_Pin GPIO_PIN_0
-#define ADC2_IN6_VA_GPIO_Port GPIOC
-#define ADC2_IN7_VB_Pin GPIO_PIN_1
-#define ADC2_IN7_VB_GPIO_Port GPIOC
+#define ADC1_IN6_VA_Pin GPIO_PIN_0
+#define ADC1_IN6_VA_GPIO_Port GPIOC
+#define ADC1_IN7_VB_Pin GPIO_PIN_1
+#define ADC1_IN7_VB_GPIO_Port GPIOC
 #define ADC2_IN8_VC_Pin GPIO_PIN_2
 #define ADC2_IN8_VC_GPIO_Port GPIOC
 #define ADC2_IN1_IC_Pin GPIO_PIN_0
