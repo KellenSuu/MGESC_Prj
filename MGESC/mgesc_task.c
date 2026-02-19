@@ -26,7 +26,7 @@ static void mgesc_pwm_enable(void);
 static void mgesc_pwm_disable(void);
 static void TIM_CCxNChannelCmd(TIM_TypeDef *TIMx, uint32_t Channel, uint32_t ChannelNState);
 
-static mgesc_motor_typedef mgesc;
+mgesc_motor_typedef mgesc;
 
 /**
  * @brief Initialization of mgesc and motor
@@ -44,8 +44,7 @@ void mgesc_motor_init(void)
     // flux_observer_init(&tmgesc);
     // scvm_observer_init(&tmgesc);
 
-    mgesc_timer_start();
-    // set_mgesc_state(MGESC_STATE_INIT);
+    set_mgesc_state(MGESC_STATE_INIT);
 }
 
 /**
@@ -59,10 +58,10 @@ static void mgesc_state_init(mgesc_motor_typedef *tmgesc)
     static int adc_sum[4] = {0};
     static uint32_t err_cnt = 0;
 
-    if (motor_sensor_position_sampling(tmgesc) < 0)
-    {
-        set_mgesc_state(MGESC_STATE_FAULT_NOW);
-    }
+    // if (motor_sensor_position_sampling(tmgesc) < 0)
+    // {
+    //     set_mgesc_state(MGESC_STATE_FAULT_NOW);
+    // }
 
     tmgesc->state_init_cnt++;
     if (tmgesc->state_init_cnt <= 1000)
@@ -89,6 +88,7 @@ static void mgesc_state_init(mgesc_motor_typedef *tmgesc)
         tmgesc->config.adc_offsets[1] = adc_sum[1] / 1000;
         tmgesc->config.adc_offsets[2] = adc_sum[2] / 1000;
         tmgesc->config.adc_offsets[3] = adc_sum[3] / 1000;
+
         if ((tfoc->adc_raw[0] > 2200) || (tfoc->adc_raw[0] < 1900) ||
             (tfoc->adc_raw[1] > 2200) || (tfoc->adc_raw[0] < 1900) ||
             (tfoc->adc_raw[2] > 2200) || (tfoc->adc_raw[0] < 1900) ||
@@ -98,8 +98,8 @@ static void mgesc_state_init(mgesc_motor_typedef *tmgesc)
         }
         else
         {
-            // set_mgesc_state(MGESC_STATE_START); // 校验完成直接进入使能
-            set_mgesc_state(MGESC_STATE_STOP); // 校验完成直接进入失能
+            set_mgesc_state(MGESC_STATE_START); // 自检完成进入使能状态
+            // set_mgesc_state(MGESC_STATE_STOP); // 自检完成进入失能状态,只能由更高一层的状态机来控制,直接给状态无法正常运行
         }
         adc_sum[0] = 0;
         adc_sum[1] = 0;
@@ -122,7 +122,8 @@ static void mgesc_state_init(mgesc_motor_typedef *tmgesc)
 }
 
 /**
- * @brief 电机电调任务
+ * @brief 电机电调任务  (20Khz)
+ * @note 这里面放的是该状态下需要循环执行的函数
  */
 void MGESC_IRQ_Handler(void)
 {
@@ -179,6 +180,7 @@ void MGESC_IRQ_Handler(void)
  * @brief Motor state set
  * @param state
  * @return int
+ * @note 这里的状态内是单次执行的函数
  */
 int set_mgesc_state(mgesc_state_e state)
 {
@@ -198,7 +200,7 @@ int set_mgesc_state(mgesc_state_e state)
         break;
 
     case MGESC_STATE_INIT:
-        mgesc_pwm_enable();
+        mgesc_timer_start();    // adc injected trigger start
         tmgesc->mgesc_state = MGESC_STATE_INIT;
         break;
 
@@ -464,7 +466,7 @@ static int motor_sensor_position_sampling(mgesc_motor_typedef *tmgesc)
 
 
 /**
- * @brief MGESC state machine running
+ * @brief MGESC state machine running (20kHz)
  * @param tmgesc 
  */
 static void mgesc_state_running(mgesc_motor_typedef *tmgesc)
@@ -477,11 +479,14 @@ static void mgesc_state_running(mgesc_motor_typedef *tmgesc)
     switch (tmgesc->config.sensor_mode)
     {
     case SENSOR_MODE_SENSORLESS:
+
         tmgesc->foc.mech_vel = tmgesc->scvm_observer.estimate_mech_vel;
         tmgesc->foc.mech_pos = 0.0f;
         tmgesc->foc.elec_vel = tmgesc->scvm_observer.estimate_elec_vel;
         tmgesc->foc.elec_pos = tmgesc->scvm_observer.theta;
-        if (tmgesc->config.control_mode == CONTROL_MODE_VELOCITY_RAMP) // && (ABS(tmgesc->controller.input_velocity) > 0.1f)
+
+        if (tmgesc->config.control_mode == CONTROL_MODE_VELOCITY_RAMP)
+        // && (ABS(tmgesc->controller.input_velocity) > 0.1f)
         {
             float iq_ref = controller_loop(tmgesc, tmgesc->foc.mech_pos, tmgesc->foc.mech_vel);
             foc_current_phase(tmgesc, tmgesc->foc.elec_pos, tmgesc->foc.elec_vel);
@@ -496,21 +501,27 @@ static void mgesc_state_running(mgesc_motor_typedef *tmgesc)
         break;
 
     case SENSOR_MODE_OPENLOOP:
+
         if (tmgesc->config.control_mode >= CONTROL_MODE_CURRENT_OPENLOOP)
         {
+            // 角度积分
             tmgesc->controller.open_loop_position += tmgesc->controller.open_loop_velocity * CONTROLLER_PERIOD;
+            // 角度限幅
             utils_norm_angle_rad(&tmgesc->controller.open_loop_position);
             tmgesc->foc.elec_vel = tmgesc->controller.open_loop_velocity;
             tmgesc->foc.elec_pos = tmgesc->controller.open_loop_position;
+            // foc控制
             foc_current_phase(tmgesc, tmgesc->foc.elec_pos, tmgesc->foc.elec_vel);
             foc_current_calc(tmgesc, tmgesc->controller.open_loop_power_d, tmgesc->controller.open_loop_power_q);
         }
         else if (tmgesc->config.control_mode >= CONTROL_MODE_VOLTAGE_OPENLOOP)
         {
             tmgesc->controller.open_loop_position += tmgesc->controller.open_loop_velocity * CONTROLLER_PERIOD;
+
             utils_norm_angle_rad(&tmgesc->controller.open_loop_position);
             tmgesc->foc.elec_vel = tmgesc->controller.open_loop_velocity;
             tmgesc->foc.elec_pos = tmgesc->controller.open_loop_position;
+
             foc_current_phase(tmgesc, tmgesc->foc.elec_pos, tmgesc->foc.elec_vel);
             foc_voltage_output(tmgesc, tmgesc->controller.open_loop_power_d, tmgesc->controller.open_loop_power_q);
         }
@@ -522,12 +533,14 @@ static void mgesc_state_running(mgesc_motor_typedef *tmgesc)
         break;
 
     case SENSOR_MODE_ABSOLUTE_ENCODER:
+    
         if (tmgesc->config.control_mode >= CONTROL_MODE_TORQUE)
         {
             tmgesc->foc.mech_vel = tmgesc->encoder.mech_vel;
             tmgesc->foc.mech_pos = tmgesc->encoder.mech_rad;
             tmgesc->foc.elec_vel = tmgesc->encoder.elec_vel;
             tmgesc->foc.elec_pos = tmgesc->encoder.elec_rad;
+
             float iq_ref = controller_loop(tmgesc, tmgesc->foc.mech_pos, tmgesc->foc.mech_vel);
             foc_current_phase(tmgesc, tmgesc->foc.elec_pos, tmgesc->foc.elec_vel);
             foc_current_calc(tmgesc, 0.0f, iq_ref);

@@ -11,22 +11,22 @@
 
 void display(void)
 {
-	LCD_ShowString(10, 5, (uint8_t *)"[v_beta_1.0]", GREEN, BLACK, 32, 0);
+	LCD_ShowString(0, 0, (uint8_t *)"[MGESC_beta_1.0]", GREEN, BLACK, 32, 0);
 
-	LCD_DrawLine(10, 40 - 2, 10, 134, WHITE);
-	LCD_DrawLine(230, 40 - 2, 230, 135, WHITE);
+	LCD_DrawLine(5, 40 - 2, 5, 134, WHITE);
+	LCD_DrawLine(235, 40 - 2, 235, 135, WHITE);
 
-	LCD_ShowString(20, 40 - 2, (uint8_t *)" Rs. :", WHITE, BLACK, 16, 0);
-	LCD_ShowString(20, 60 - 2, (uint8_t *)" Ld. :", WHITE, BLACK, 16, 0);
-	LCD_ShowString(20, 80 - 2, (uint8_t *)" Lq. :", WHITE, BLACK, 16, 0);
-	LCD_ShowString(20, 100 - 2, (uint8_t *)"Flux.:", WHITE, BLACK, 16, 0);
-	LCD_ShowString(20, 120 - 2, (uint8_t *)" J.  :", WHITE, BLACK, 16, 0);
+	LCD_ShowString(20, 40-2,  (uint8_t *)"Rs.  :", WHITE, BLACK, 16, 0);
+	LCD_ShowString(20, 60-2,  (uint8_t *)"Ld.  :", WHITE, BLACK, 16, 0);
+	LCD_ShowString(20, 80-2,  (uint8_t *)"Lq.  :", WHITE, BLACK, 16, 0);
+	LCD_ShowString(20, 100-2, (uint8_t *)"Flux.:", WHITE, BLACK, 16, 0);
+	LCD_ShowString(20, 120-2, (uint8_t *)"J.   :", WHITE, BLACK, 16, 0);
 
-	LCD_ShowString(152, 40 - 2, (uint8_t *)"Ohm", WHITE, BLACK, 16, 0);
-	LCD_ShowString(152, 60 - 2, (uint8_t *)"H", WHITE, BLACK, 16, 0);
-	LCD_ShowString(152, 80 - 2, (uint8_t *)"H", WHITE, BLACK, 16, 0);
-	LCD_ShowString(152, 100 - 2, (uint8_t *)"Wb", WHITE, BLACK, 16, 0);
-	LCD_ShowString(152, 120 - 2, (uint8_t *)"mN*m2", WHITE, BLACK, 16, 0);
+	LCD_ShowString(152, 40-2,  (uint8_t *)"Ohm", WHITE, BLACK, 16, 0);
+	LCD_ShowString(152, 60-2,  (uint8_t *)"H", WHITE, BLACK, 16, 0);
+	LCD_ShowString(152, 80-2,  (uint8_t *)"H", WHITE, BLACK, 16, 0);
+	LCD_ShowString(152, 100-2, (uint8_t *)"Wb", WHITE, BLACK, 16, 0);
+	LCD_ShowString(152, 120-2, (uint8_t *)"mN*m2", WHITE, BLACK, 16, 0);
 }
 
 void display_update(float *values)

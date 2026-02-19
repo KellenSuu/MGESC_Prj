@@ -1,7 +1,7 @@
 #include "lcd.h"
 #include "lcdfont.h"
 
-int LCD_STATE = 0; 
+// int LCD_STATE = 0; 
 
 /**
 ************************************************************************
@@ -15,12 +15,12 @@ int LCD_STATE = 0;
 **/
 void LCD_Writ_Bus(uint8_t dat)
 {
-	uint16_t count = 0x00;
+	// uint16_t count = 0x00;
 
-	if (LCD_STATE)
-	{
-		return;
-	}
+	// if (LCD_STATE)
+	// {
+	// 	return;
+	// }
 
 	LCD_CS_Clr();
 #if USE_ANALOG_SPI
@@ -40,17 +40,18 @@ void LCD_Writ_Bus(uint8_t dat)
 	}
 #else
 
-	//	HAL_SPI_Transmit(&hspi3, &dat, 1, 0xffff);
-	hspi3.Instance->DR = dat;
-	while ((hspi3.Instance->SR & SPI_FLAG_FTLVL) != SPI_FTLVL_EMPTY)
-	{
-		count++;
-		if (count > 1000)
-		{
-		    LCD_STATE = 1;
-		}
-	}
-	uint32_t rece_data = hspi3.Instance->DR;
+	HAL_SPI_Transmit(&hspi3, &dat, 1, 1000);
+
+	// hspi3.Instance->DR = dat;
+	// while ((hspi3.Instance->SR & SPI_FLAG_FTLVL) != SPI_FTLVL_EMPTY)
+	// {
+	// 	count++;
+	// 	if (count > 1000)
+	// 	{
+	// 	    LCD_STATE = 1;
+	// 	}
+	// }
+	// uint32_t rece_data = hspi3.Instance->DR;
 
 #endif
 	LCD_CS_Set();
@@ -843,10 +844,9 @@ void LCD_Init(void)
 	LCD_RES_Set();
 	HAL_Delay(100);
 
-
-
 	LCD_WR_REG(0x11);
 	HAL_Delay(120);
+
 	LCD_WR_REG(0x36);
 	if (USE_HORIZONTAL == 0)
 		LCD_WR_DATA8(0x00);
@@ -928,6 +928,5 @@ void LCD_Init(void)
 
 	LCD_WR_REG(0x29);
 	
-	LCD_BLK_Set(); // 打开背光
 	HAL_Delay(100);
 }

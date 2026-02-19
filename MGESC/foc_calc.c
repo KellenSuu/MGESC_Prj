@@ -302,7 +302,8 @@ void foc_current_calc(mgesc_motor_typedef *tmgesc, float curr_d, float curr_q)
     //     tfoc->vq = (-TEST_LIMIT_VOLTAGE);
     // }
 
-    // Inverse Park transform: transforms the (normalized) voltages from the rotor reference frame to the stator frame
+    // Inverse Park transform:
+    // transforms the (normalized) voltages from the rotor reference frame to the stator frame
     // 逆帕克变换：将（归一化的）电压从转子参考系变换到定子参考系
     tfoc->v_alpha = tfoc->phase_cos * tfoc->vd - tfoc->phase_sin * tfoc->vq;
     tfoc->v_beta = tfoc->phase_cos * tfoc->vq + tfoc->phase_sin * tfoc->vd;

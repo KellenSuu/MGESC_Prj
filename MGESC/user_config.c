@@ -83,8 +83,8 @@ void motor_config_init(motor_config_typedef *tconfig)
     //     return;
     // }
 
-    tconfig->sensor_mode = SENSOR_MODE_SENSORLESS;
-    tconfig->control_mode = CONTROL_MODE_VELOCITY_RAMP;
+    tconfig->sensor_mode = SENSOR_MODE_OPENLOOP;
+    tconfig->control_mode = CONTROL_MODE_CURRENT_OPENLOOP;
 
     tconfig->current_sample_dir = DEFAULT_CURRENT_SAMPLE_DIR;
     tconfig->motor_spin_dir     = DIR_FORWARD;

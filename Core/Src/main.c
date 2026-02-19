@@ -37,6 +37,7 @@
 #include "lcd.h"
 #include "display.h"
 #include "vofa.h"
+#include "user_config.h"
 
 /* USER CODE END Includes */
 
@@ -127,18 +128,16 @@ int main(void)
 
   mgesc_peripheral_start();
 
-  // LCD_Init();
-  // LCD_Fill(0, 0, LCD_W, LCD_H, BLACK);
-  // display();
-  // display();
-  // display();
+  LCD_Init();
+  LCD_Fill(0, 0, LCD_W, LCD_H, BLACK);
+  LCD_BLK_Set(500);
+  display();  // UI display
 
   mgesc_motor_init();
 
   while (1)
   {
-    // display_update();
-    HAL_Delay(10);
+//    HAL_Delay(10);
 
     adc_regular_raw_temp[0] = ADC2_RAW_RP_GET();
     adc_regular_raw_temp[1] = ADC2_RAW_VA_GET();
@@ -150,12 +149,12 @@ int main(void)
     adc_regular_raw_temp[6] = ADC1_RAW_NTC3_GET();
     adc_regular_raw_temp[7] = ADC1_RAW_NTC1_GET();
 
-    // vofa_send_data(0, adc_regular_buffer[0]);
-    // vofa_send_data(1, adc_regular_buffer[1]);
-    // vofa_send_data(2, adc_regular_buffer[2]);
-    // vofa_send_data(3, adc_regular_buffer[3]);
+    vofa_send_data(0, ADC_RAW_IA_GET());
+    vofa_send_data(1, ADC_RAW_IB_GET());
+    vofa_send_data(2, ADC_RAW_IC_GET());
+    vofa_send_data(3, ADC_RAW_VBUS_GET());
 
-    // vofa_sendframetail();
+    vofa_sendframetail();
 
     /* USER CODE END WHILE */
 

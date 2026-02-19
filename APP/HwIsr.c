@@ -23,18 +23,18 @@ void mgesc_peripheral_start(void)
 {
     HAL_ADCEx_Calibration_Start(&hadc2, ADC_SINGLE_ENDED);
     HAL_ADCEx_Calibration_Start(&hadc1, ADC_SINGLE_ENDED);
-    HAL_Delay(10);
+    HAL_Delay(1);
     HAL_ADCEx_InjectedStart_IT(&hadc2);
     HAL_ADCEx_InjectedStart_IT(&hadc1);
-    HAL_Delay(10);
+    HAL_Delay(1);
     HAL_ADCEx_MultiModeStart_DMA(&hadc1, (uint32_t *)adc_regular_buffer, ADC_BUFFER_SIZE);
-    HAL_Delay(10);
+    HAL_Delay(1);
 
     HAL_TIM_Base_Start_IT(&htim6);  // ADC regular trigger conversion source  4kHz
 
     HAL_TIM_Base_Start(&htim4); // LCD_BLK  1kHz
     TIM_CCxChannelCmd(TIM4, TIM_CHANNEL_2, TIM_CCx_ENABLE);
-    __HAL_TIM_SetCompare(&htim4, TIM_CHANNEL_2, 500);
+    
 
     // HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL); // 开启编码器模式
     // HAL_TIM_Base_Start_IT(&htim3);                  // 开启编码器的中断
@@ -71,8 +71,6 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
     }
 }
 
-float adc_raw_temp[5];
-extern uint16_t adc_regular_raw_temp[8];
 
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
@@ -88,12 +86,6 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
     if (hadc->Instance == ADC1)
     {
-        adc_raw_temp[0] = ADC_RAW_IA_GET();
-        adc_raw_temp[1] = ADC_RAW_IB_GET();
-        adc_raw_temp[2] = ADC_RAW_IC_GET();
-        adc_raw_temp[3] = ADC_RAW_IBUS_GET();
-        adc_raw_temp[4] = ADC_RAW_VBUS_GET();
-
         MGESC_IRQ_Handler();
     }
 }

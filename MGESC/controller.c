@@ -29,7 +29,7 @@ void motor_controller_init(mgesc_motor_typedef *tmgesc)
 
     tcontroller->open_loop_power_d = 0;
     tcontroller->open_loop_power_q = 0;
-    tcontroller->open_loop_velocity = 10.0f;
+    tcontroller->open_loop_velocity = 0;
     tcontroller->open_loop_position = 0;
 }
 
@@ -207,6 +207,7 @@ float controller_loop(mgesc_motor_typedef *tmgesc, float mech_pos, float mech_ve
     float current_ref = 0.0f;
     if (tmgesc->config.control_mode >= CONTROL_MODE_VELOCITY)
     {
+        // PI calc
         tcontroller->delta_vel = (set_vel - mech_vel);
         tcontroller->vel_prop = tcontroller->delta_vel * tmgesc->config.velocity_kp;
         tcontroller->vel_int += (tmgesc->config.velocity_ki * tcontroller->delta_vel * CURRENT_CONTROL_PERIOD);
@@ -228,7 +229,7 @@ float controller_loop(mgesc_motor_typedef *tmgesc, float mech_pos, float mech_ve
         current_ref = tcontroller->input_current;
     }
 
-    // current limit
+    // current ref limit
     float max_current = tmgesc->config.current_limit;
     if (current_ref > +max_current) current_ref = +max_current;
     if (current_ref < -max_current) current_ref = -max_current;
