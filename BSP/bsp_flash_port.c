@@ -8,7 +8,6 @@
  */
 
 #include "bsp_flash_port.h"
-#include "string.h"
 
 /*
 *********************************************************************************************************
@@ -165,7 +164,7 @@ uint8_t bsp_EraseCpuFlash(uint32_t _ulFlashAddr)
 
     if (_ulFlashAddr >= FLASH_BANK2_START)
     {
-        // EraseInitStruct.Banks = FLASH_BANK_2;    // G431没有
+        EraseInitStruct.Banks = FLASH_BANK_2;
     }
     else
     {

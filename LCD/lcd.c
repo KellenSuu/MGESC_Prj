@@ -843,8 +843,7 @@ void LCD_Init(void)
 	LCD_RES_Set();
 	HAL_Delay(100);
 
-	LCD_BLK_Set(); // 打开背光
-	HAL_Delay(100);
+
 
 	LCD_WR_REG(0x11);
 	HAL_Delay(120);
@@ -928,4 +927,7 @@ void LCD_Init(void)
 	LCD_WR_REG(0x21);
 
 	LCD_WR_REG(0x29);
+	
+	LCD_BLK_Set(); // 打开背光
+	HAL_Delay(100);
 }

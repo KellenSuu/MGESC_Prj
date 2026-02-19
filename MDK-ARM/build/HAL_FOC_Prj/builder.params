@@ -25,11 +25,12 @@
         "../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc",
         "../APP/Inc",
         "../BSP/Inc",
+        "../MGESC/Inc",
         "../LCD",
         "../Identification",
-        "../Motor/Inc",
         ".cmsis/include",
-        "RTE/_HAL_FOC_Prj"
+        "RTE/_HAL_FOC_Prj",
+        "../vofa+"
     ],
     "libDirs": [],
     "defines": [
@@ -37,19 +38,8 @@
         "STM32G431xx"
     ],
     "sourceList": [
-        "../APP/AppInterface.c",
-        "../APP/AppSetupWizard.c",
-        "../APP/AppStateMachine.c",
-        "../APP/AppTask.c",
         "../APP/HwIsr.c",
-        "../APP/LedRGB.c",
-        "../BSP/bsp_flash_port.c",
-        "../BSP/bsp_key.c",
-        "../BSP/bsp_led.c",
-        "../BSP/bsp_msg.c",
-        "../BSP/bsp_timer.c",
-        "../BSP/bsp_uart.c",
-        "../BSP/bsp_uart_queue.c",
+        "../APP/debug.c",
         "../Core/Src/adc.c",
         "../Core/Src/cordic.c",
         "../Core/Src/crc.c",
@@ -95,26 +85,23 @@
         "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.c",
         "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_ll_adc.c",
         "../Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_ll_usb.c",
-        "../Identification/Identification.lib",
         "../LCD/display.c",
         "../LCD/lcd.c",
+        "../MGESC/controller.c",
+        "../MGESC/encoder.c",
+        "../MGESC/fast_math.c",
+        "../MGESC/foc_calc.c",
+        "../MGESC/mgesc_task.c",
+        "../MGESC/user_config.c",
         "../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c",
         "../Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_core.c",
         "../Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ctlreq.c",
         "../Middlewares/ST/STM32_USB_Device_Library/Core/Src/usbd_ioreq.c",
-        "../Motor/calibration.c",
-        "../Motor/controller.c",
-        "../Motor/encoder.c",
-        "../Motor/fast_math.c",
-        "../Motor/flux_observer.c",
-        "../Motor/mc_task.c",
-        "../Motor/mgesc_calc.c",
-        "../Motor/mgfoc.c",
-        "../Motor/user_config.c",
         "../USB_Device/App/usb_device.c",
         "../USB_Device/App/usbd_cdc_if.c",
         "../USB_Device/App/usbd_desc.c",
         "../USB_Device/Target/usbd_conf.c",
+        "../vofa+/vofa.c",
         "startup_stm32g431xx.s"
     ],
     "alwaysInBuildSources": [],
@@ -122,18 +109,6 @@
     "options": {
         "version": 4,
         "afterBuildTasks": [
-            {
-                "name": "[Copy linker output for Keil User Commands]",
-                "abortAfterFailed": true,
-                "command": "mkdir ${KEIL_OUTPUT_DIR} & copy \"${OutDir}\\${ProjectName}.axf\" \"${KEIL_OUTPUT_DIR}\\${ProjectName}.axf\"",
-                "disable": false
-            },
-            {
-                "name": "keil-build-viewer.exe -NOOBJ",
-                "abortAfterFailed": true,
-                "command": "keil-build-viewer.exe -NOOBJ",
-                "disable": false
-            },
             {
                 "name": "axf to elf",
                 "command": "axf2elf -d \"${ToolchainRoot}\" -i \"${OutDir}/${ProjectName}.axf\" -o \"${OutDir}/${ProjectName}.elf\" > \"${OutDir}/axf2elf.log\""

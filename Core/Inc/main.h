@@ -90,20 +90,18 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define EVENT_COUNT PWM_ARR*95/100
 #define PWM_DUTY PWM_ARR/2
-#define PWM_ARR 4250
 #define DEAD_TIME 51
-#define EVENT_COUNT PWM_ARR*94/100
-#define TIM3_ARR 1000
-#define TIM3_PSC 170
+#define PWM_ARR 4250
 #define LED1_Pin GPIO_PIN_13
 #define LED1_GPIO_Port GPIOC
 #define LED2_Pin GPIO_PIN_14
 #define LED2_GPIO_Port GPIOC
 #define LED3_Pin GPIO_PIN_15
 #define LED3_GPIO_Port GPIOC
-#define ADC1_IN6_VA_Pin GPIO_PIN_0
-#define ADC1_IN6_VA_GPIO_Port GPIOC
+#define ADC2_IN6_VA_Pin GPIO_PIN_0
+#define ADC2_IN6_VA_GPIO_Port GPIOC
 #define ADC1_IN7_VB_Pin GPIO_PIN_1
 #define ADC1_IN7_VB_GPIO_Port GPIOC
 #define ADC2_IN8_VC_Pin GPIO_PIN_2

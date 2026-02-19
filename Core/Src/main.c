@@ -32,10 +32,12 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "AppTask.h"
-#include "AppStateMachine.h"
-#include "mc_task.h"
 #include "HwIsr.h"
+#include "mgesc_task.h"
+#include "lcd.h"
+#include "display.h"
+#include "vofa.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -67,7 +69,7 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+uint16_t adc_regular_raw_temp[8];
 /* USER CODE END 0 */
 
 /**
@@ -111,24 +113,50 @@ int main(void)
   MX_TIM2_Init();
   MX_TIM3_Init();
   MX_DAC1_Init();
-  MX_TIM6_Init();
   MX_CORDIC_Init();
   MX_CRC_Init();
   MX_TIM4_Init();
+  MX_TIM6_Init();
+  MX_TIM7_Init();
   /* USER CODE BEGIN 2 */
-  HAL_NVIC_DisableIRQ(EXTI0_IRQn);
-  HAL_Delay(10);
-  AppStateMachine_init();
-  AppTask_Init();
-  MC_Peripheral_Start();
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
 
+  mgesc_peripheral_start();
+
+  // LCD_Init();
+  // LCD_Fill(0, 0, LCD_W, LCD_H, BLACK);
+  // display();
+  // display();
+  // display();
+
+  mgesc_motor_init();
+
   while (1)
   {
-    MC_AppTask_Running();
+    // display_update();
+    HAL_Delay(10);
+
+    adc_regular_raw_temp[0] = ADC2_RAW_RP_GET();
+    adc_regular_raw_temp[1] = ADC2_RAW_VA_GET();
+    adc_regular_raw_temp[2] = ADC2_RAW_VC_GET();
+    adc_regular_raw_temp[3] = ADC2_RAW_NTC2_GET();
+
+    adc_regular_raw_temp[4] = ADC1_RAW_VREF_GET();
+    adc_regular_raw_temp[5] = ADC1_RAW_VB_GET();
+    adc_regular_raw_temp[6] = ADC1_RAW_NTC3_GET();
+    adc_regular_raw_temp[7] = ADC1_RAW_NTC1_GET();
+
+    // vofa_send_data(0, adc_regular_buffer[0]);
+    // vofa_send_data(1, adc_regular_buffer[1]);
+    // vofa_send_data(2, adc_regular_buffer[2]);
+    // vofa_send_data(3, adc_regular_buffer[3]);
+
+    // vofa_sendframetail();
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
