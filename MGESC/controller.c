@@ -61,26 +61,20 @@ void set_controller_open_mode(mgesc_motor_typedef *tmgesc, motor_control_mode_e 
 {
     motor_controller_typedef *tcontroller = &tmgesc->controller;
 
-    if (mode != tcontroller->mode_prev)
+    if (mode != tmgesc->config.control_mode) 
     {
+        input_reset(tcontroller);
         tmgesc->config.control_mode = mode;
-        input_reset(&tmgesc->controller);
     }
 
     switch (mode)
     {
     case CONTROL_MODE_VOLTAGE_OPENLOOP:
-        tcontroller->open_loop_power_d = power_d;
-        tcontroller->open_loop_power_q = power_q;
-        tcontroller->open_loop_velocity = velocity;
-        tcontroller->open_loop_position = position;
-        break;
-
     case CONTROL_MODE_CURRENT_OPENLOOP:
         tcontroller->open_loop_power_d = power_d;
         tcontroller->open_loop_power_q = power_q;
         tcontroller->open_loop_velocity = velocity;
-        tcontroller->open_loop_position = position;
+        // tcontroller->open_loop_position = position;
         break;
 
     default:
@@ -99,10 +93,10 @@ void set_controller_close_mode(mgesc_motor_typedef *tmgesc, motor_control_mode_e
 {
     motor_controller_typedef *tcontroller = &tmgesc->controller;
 
-    if (mode != tcontroller->mode_prev)
+    if (mode != tmgesc->config.control_mode) 
     {
+        input_reset(tcontroller);
         tmgesc->config.control_mode = mode;
-        input_reset(&tmgesc->controller);
         // 切换模式时，重设目标值
         tcontroller->setpoint_current = tmgesc->foc.iq_filter;
         tcontroller->setpoint_velocity = tmgesc->foc.mech_vel;
@@ -156,10 +150,7 @@ float controller_loop(mgesc_motor_typedef *tmgesc, float mech_pos, float mech_ve
     switch (tmgesc->config.control_mode)
     {
     case CONTROL_MODE_IDLE:
-        tcontroller->input_torque = 0.0f;
-        tcontroller->input_velocity = 0.0f;
-        tcontroller->input_position = 0.0f;
-        tcontroller->input_torque = 0.0f;
+        input_reset(&tmgesc->controller);
         break;
 
     case CONTROL_MODE_CURRENT:

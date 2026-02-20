@@ -99,7 +99,12 @@ virtualFolder:
             - path: ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Src/usbd_cdc.c
           folders: []
     - name: BSP
-      files: []
+      files:
+        - path: ../BSP/bsp_flash_port.c
+        - path: ../BSP/bsp_key.c
+        - path: ../BSP/bsp_led.c
+        - path: ../BSP/bsp_timer.c
+        - path: ../BSP/bsp_ws2812.c
       folders: []
     - name: LCD
       files:
@@ -118,8 +123,12 @@ virtualFolder:
     - name: APP
       files:
         - path: ../vofa+/vofa.c
-        - path: ../APP/debug.c
         - path: ../APP/HwIsr.c
+        - path: ../APP/AppInterface.c
+        - path: ../APP/AppSetupWizard.c
+        - path: ../APP/AppStateMachine.c
+        - path: ../APP/AppTask.c
+        - path: ../APP/Debug.c
       folders: []
     - name: Identification
       files: []
@@ -167,26 +176,21 @@ targets:
         options:
           version: 4
           afterBuildTasks: []
-          asm-compiler:
-            defines: []
+          asm-compiler: {}
           beforeBuildTasks: []
           c/cpp-compiler:
             CXX_FLAGS: --diag_suppress=1 --diag_suppress=1295
             C_FLAGS: --diag_suppress=1 --diag_suppress=1295
             c99-mode: true
             one-elf-section-per-function: true
-            optimization: level-1
+            optimization: level-0
             warnings: all-warnings
           global:
             output-debug-info: enable
-            use-microLIB: false
           linker:
             $outputTaskExcludes:
               - .bin
             output-format: elf
-            ro-base: ""
-            rw-base: ""
-            xo-base: ""
         scatterFilePath: ""
         storageLayout:
           RAM:

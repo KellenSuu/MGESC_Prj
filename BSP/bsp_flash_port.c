@@ -1,12 +1,13 @@
-/*
- * @Description:
- * @Date: 2025-01-24 19:17:55
- * @Author: 弈秋
- * @FirmwareVersion: v1.0.0.0
- * @LastEditTime: 2025-02-02 00:09:14
- * @LastEditors: 弈秋仙贝
+/**
+ * @file bsp_flash_port.c
+ * @author your name (you@domain.com)
+ * @brief 
+ * @version 0.1
+ * @date 2026-02-19
+ * 
+ * @copyright Copyright (c) 2026
+ * 
  */
-
 #include "bsp_flash_port.h"
 
 /*
@@ -21,12 +22,19 @@ uint32_t bsp_GetSector(uint32_t Address)
 {
     uint32_t sector = 0;
 
+#if defined (FLASH_OPTR_DBANK)
     if (Address > FLASH_BANK2_START)
     {
         sector = (Address - FLASH_BANK2_START) / FLASH_PAGE_SIZE;
-    } else {
-        sector = (Address - FLASH_BANK1_START) / FLASH_PAGE_SIZE;
     }
+    else
+    {
+#endif
+        sector = (Address - FLASH_BANK1_START) / FLASH_PAGE_SIZE;
+#if defined (FLASH_OPTR_DBANK)
+    }
+#endif
+
     return sector;
 }
 
@@ -162,14 +170,18 @@ uint8_t bsp_EraseCpuFlash(uint32_t _ulFlashAddr)
     /* 擦除扇区配置 */
     EraseInitStruct.TypeErase = FLASH_TYPEERASE_PAGES;
 
+#if defined (FLASH_OPTR_DBANK)
     if (_ulFlashAddr >= FLASH_BANK2_START)
     {
         EraseInitStruct.Banks = FLASH_BANK_2;
     }
     else
     {
+#endif
         EraseInitStruct.Banks = FLASH_BANK_1;
+#if defined (FLASH_OPTR_DBANK)
     }
+#endif
 
     EraseInitStruct.Page = FirstPage;
     EraseInitStruct.NbPages = NbOfPage;

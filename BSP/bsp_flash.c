@@ -65,11 +65,11 @@ static void _Flash_Add(struct BSP_FLASH *part);
  * @param[in]  size: flash 分区大小，单位 byte
  * @retval None
  */
-void BSP_Flash_Init(struct BSP_FLASH *part, const char *name, uint32_t addr, uint32_t size)
+void BSP_Flash_Init(struct BSP_FLASH *part, const char *part_name, uint32_t addr, uint32_t size)
 {
     ASSERT(part != NULL);
     
-    memcpy(part->name, name, MAX_NAME_LEN);
+    memcpy(part->name, part_name, MAX_NAME_LEN);
     part->addr = addr;
     part->len  = size;
     
@@ -169,6 +169,3 @@ static void _Flash_Add(struct BSP_FLASH *part)
 }
 
 #endif
-
-
-

@@ -17,7 +17,7 @@
 /****************** typedef enum ******************/
 typedef enum
 {
-	MGESC_STATE_IDLE = 0,				// 
+	MGESC_STATE_OFF = 0,				// 
 	MGESC_STATE_INIT,					// 
 	MGESC_STATE_DETECTING,				// 
 	MGESC_STATE_START,					// 
@@ -240,8 +240,9 @@ typedef struct
 	float velocity_ki;
 	float position_kp;
 
-	uint32_t config_valid;			// 
-	uint32_t crc_check;				// 
+	uint16_t flash_write_cnt;
+	uint32_t config_secret_key;		// 
+	uint32_t crc_check;				// 必须放在最后，
 } motor_config_typedef;				// User config typedef
 
 typedef struct

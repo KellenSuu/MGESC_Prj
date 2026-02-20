@@ -22,7 +22,7 @@ static uint16_t reg_addr_04 = 0x8400; // MT6816 角度寄存器低 8 位地址 (
  * @brief   spi delay
  * 极短延时，确保 SPI 信号电平稳定
  */
-void spi_bb_delay(void)
+static void spi_bb_delay(void)
 {
 	__NOP();
 	__NOP();
@@ -33,7 +33,7 @@ void spi_bb_delay(void)
  * @brief check parity
  * 奇偶校验计算：利用位移和异或快速计算 16 位数据的奇偶位
  */
-uint8_t spi_check_parity(uint16_t v)
+static uint8_t spi_check_parity(uint16_t v)
 {
 	v ^= v >> 8;
 	v ^= v >> 4;
@@ -49,7 +49,7 @@ uint8_t spi_check_parity(uint16_t v)
  * @param frame 发送的帧数据
  * @param data 接收的数据指针
  */
-int spi_polled_exchange(SPI_TypeDef *pspi, uint16_t frame, uint16_t *data)
+static int spi_polled_exchange(SPI_TypeDef *pspi, uint16_t frame, uint16_t *data)
 {
 	/*
 	 * Data register must be accessed with the appropriate data size.
@@ -108,18 +108,22 @@ int mt6816_read(int *raw)
 	uint16_t reg_data_04;
 
 	// --- 读取寄存器 0x03 (角度高位) ---
-	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET);
+// HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET);
+	SPI1_CS_GPIO_Port->BRR = (uint32_t)SPI1_CS_Pin;
 	ret = spi_polled_exchange(SPI1, reg_addr_03, &reg_data_03);
-	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_SET);
+// HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_SET);
+	SPI1_CS_GPIO_Port->BSRR = (uint32_t)SPI1_CS_Pin;
 	if (ret < 0)
 		goto TIMEOUT;
 
 	spi_bb_delay(); // 等待芯片准备好下一帧数据
 
 	// --- 读取寄存器 0x04 (角度低位 + 状态位) ---
-	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET);
+// HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET);
+	SPI1_CS_GPIO_Port->BRR = (uint32_t)SPI1_CS_Pin;
 	ret = spi_polled_exchange(SPI1, reg_addr_04, &reg_data_04);
-	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_SET);
+// HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_SET);
+	SPI1_CS_GPIO_Port->BSRR = (uint32_t)SPI1_CS_Pin;
 	if (ret < 0)
 		goto TIMEOUT;
 

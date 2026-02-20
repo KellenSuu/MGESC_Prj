@@ -1,7 +1,16 @@
 --cpu Cortex-M4.fp --scatter c:/Users/Su/Desktop/HAL_FOC_Prj/MDK-ARM/build/HAL_FOC_Prj/HAL_FOC_Prj.sct --strict --summary_stderr --info summarysizes --map --xref --callgraph --symbols --info sizes --info totals --info unused --info veneers
 --list .\build\HAL_FOC_Prj\HAL_FOC_Prj.map
+.\build\HAL_FOC_Prj\.obj\__\APP\AppInterface.o
+.\build\HAL_FOC_Prj\.obj\__\APP\AppSetupWizard.o
+.\build\HAL_FOC_Prj\.obj\__\APP\AppStateMachine.o
+.\build\HAL_FOC_Prj\.obj\__\APP\AppTask.o
+.\build\HAL_FOC_Prj\.obj\__\APP\Debug.o
 .\build\HAL_FOC_Prj\.obj\__\APP\HwIsr.o
-.\build\HAL_FOC_Prj\.obj\__\APP\debug.o
+.\build\HAL_FOC_Prj\.obj\__\BSP\bsp_flash_port.o
+.\build\HAL_FOC_Prj\.obj\__\BSP\bsp_key.o
+.\build\HAL_FOC_Prj\.obj\__\BSP\bsp_led.o
+.\build\HAL_FOC_Prj\.obj\__\BSP\bsp_timer.o
+.\build\HAL_FOC_Prj\.obj\__\BSP\bsp_ws2812.o
 .\build\HAL_FOC_Prj\.obj\__\Core\Src\adc.o
 .\build\HAL_FOC_Prj\.obj\__\Core\Src\cordic.o
 .\build\HAL_FOC_Prj\.obj\__\Core\Src\crc.o

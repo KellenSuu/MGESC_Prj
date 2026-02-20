@@ -46,6 +46,7 @@ static const unsigned int crc32_table[256] = {
     0xbcb4666d, 0xb8757bda, 0xb5365d03, 0xb1f740b4
 };
 
+
 uint32_t crc32(const uint8_t *data, uint32_t size)
 {
     if (data == NULL)
@@ -62,24 +63,23 @@ uint32_t crc32(const uint8_t *data, uint32_t size)
 }
 
 
-float show_values[5] = {0.0f};
-
 /**
  * @brief
  */
 void motor_config_init(motor_config_typedef *tconfig)
 {
     // 没有通信部分，暂时不使用flash保存配置
-    // bsp_ReadCpuFlash(USER_CONFIG_ADDR, (uint8_t *)tconfig, sizeof(motor_config_typedef));
+    // bsp_ReadCpuFlash(USER_CONFIG_FLASH_ADDR, (uint8_t *)tconfig, sizeof(motor_config_typedef));
     // uint32_t crc = crc32((uint8_t *)tconfig, sizeof(motor_config_typedef) - sizeof(uint32_t));
-    // if ((tconfig->config_valid == USER_CONFIG_FLAG) && (crc == tconfig->crc_check))
+    // if ((tconfig->config_secret_key == USER_CONFIG_SECRET_KEY) && (crc == tconfig->crc_check))
     // {
-    //     // values[0] = tconfig->motor_rs;
-    //     // values[1] = tconfig->motor_ld;
-    //     // values[2] = tconfig->motor_lq;
-    //     // values[3] = tconfig->motor_flux_linkage;
-    //     // values[4] = tconfig->inertia * 1000.0f;
-    //     // LCD_DisplayMotorParam();
+    //     show_values[0] = tconfig->motor_rs;
+    //     show_values[1] = tconfig->motor_ld;
+    //     show_values[2] = tconfig->motor_lq;
+    //     show_values[3] = tconfig->motor_flux_linkage;
+    //     show_values[4] = tconfig->inertia * 1000.0f;
+    //     lcd_motor_param_display();
+
     //     return;
     // }
 
@@ -103,8 +103,8 @@ void motor_config_init(motor_config_typedef *tconfig)
     tconfig->motor_lq           = DEFAULT_MOTOR_Lq;
     tconfig->motor_lq_diff_ld   = tconfig->motor_lq - tconfig->motor_ld;
     tconfig->motor_flux_linkage = DEFAULT_FLUX_LINKAGE;
-    tconfig->max_duty_cycle     = 0.95f;
-    tconfig->calibrate_current  = 8.0f;
+    tconfig->max_duty_cycle     = DEFAULT_MAX_DUTY_CYCLE;
+    tconfig->calibrate_current  = DEFAULT_CALIBRATION_CURRENT;
     tconfig->calibrate_frequency = DEFAULT_CALIBRATION_FREQUENCY;
     tconfig->current_limit      = DEFAULT_MAX_CURRENR;
     tconfig->velocity_limit     = DEFAULT_MAX_VELOCITY;
@@ -115,29 +115,19 @@ void motor_config_init(motor_config_typedef *tconfig)
     tconfig->velocity_ramp_rate = DEFAULT_VELOCITY_RAMP_RATE * RPM_TO_RADPS;
     tconfig->position_ramp_rate = DEFAULT_POSITION_RAMP_RATE * M_2PI;
     tconfig->current_ramp_rate  = DEFAULT_CURRENT_RAMP_RATE;
-    tconfig->crc_check = 0;
-
+    
     tconfig->id_kp = CURRENT_BANDWIDTH * M_2PI * tconfig->motor_ld;
     tconfig->id_ki = CURRENT_BANDWIDTH * M_2PI * tconfig->motor_rs;
     tconfig->iq_kp = CURRENT_BANDWIDTH * M_2PI * tconfig->motor_lq;
     tconfig->iq_ki = CURRENT_BANDWIDTH * M_2PI * tconfig->motor_rs;
-
-    tconfig->velocity_kp = 0.09f;
-    tconfig->velocity_ki = 88.0f;
+    
+    tconfig->velocity_kp = DEFAULT_VEL_KP;
+    tconfig->velocity_ki = DEFAULT_VEL_KI;
     tconfig->position_kp = DEFAULT_POS_KP;
-
-
-    show_values[0] = tconfig->motor_rs;
-    show_values[1] = tconfig->motor_ld;
-    show_values[2] = tconfig->motor_lq;
-    show_values[3] = tconfig->motor_flux_linkage;
-    show_values[4] = tconfig->inertia * 1000.0f;
-
-    lcd_display_motor_param();
-
+    
     // 测试使用，无数据或异常时写入默认值
-    // tconfig->config_valid = USER_CONFIG_FLAG;
-    // Write_UserConfig(tconfig);
+    // tconfig->config_secret_key = USER_CONFIG_SECRET_KEY;
+    // flash_user_config_write(tconfig);
 }
 
 /**
@@ -160,11 +150,6 @@ void set_motor_elec_param(motor_config_typedef *tconfig, float rs, float ld, flo
         tconfig->torque_constant =
                 1.5f * tconfig->motor_pole_pairs * tconfig->motor_flux_linkage;
     }
-
-    show_values[0] = rs;
-    show_values[1] = ld;
-    show_values[2] = lq;
-    show_values[3] = flux;
 }
 
 /**
@@ -175,7 +160,6 @@ void set_motor_elec_param(motor_config_typedef *tconfig, float rs, float ld, flo
 void set_motor_mech_param(motor_config_typedef *tconfig, float inertia)
 {
     tconfig->inertia = inertia;
-    show_values[4] = inertia * 1000.0f;
 }
 
 /**
@@ -204,21 +188,15 @@ void set_velocity_loop_param(motor_config_typedef *tconfig, float kp, float ki)
     tconfig->velocity_ki = ki;
 }
 
-// /**
-//  * @brief 用户配置写入flash （失能状态下才可写入）
-//  * @param tconfig
-//  */
-// void write_user_config(motor_config_typedef *tconfig)
-// {
-//     tconfig->crc_check = crc32((uint8_t *)tconfig, sizeof(motor_config_typedef) - sizeof(uint32_t));
-//     bsp_EraseCpuFlash(USER_CONFIG_ADDR);
-//     bsp_WriteCpuFlash(USER_CONFIG_ADDR, (uint8_t *)tconfig, sizeof(motor_config_typedef));
-// }
-
 /**
- * @brief 
+ * @brief 用户配置写入flash
+ * @param tconfig
  */
-void lcd_display_motor_param(void)
+void flash_user_config_write(motor_config_typedef *tconfig)
 {
-    display_update(show_values);
+    tconfig->flash_write_cnt++;
+    tconfig->crc_check = crc32((uint8_t *)tconfig, sizeof(motor_config_typedef) - sizeof(uint32_t));
+    bsp_EraseCpuFlash(USER_CONFIG_FLASH_ADDR);
+    bsp_WriteCpuFlash(USER_CONFIG_FLASH_ADDR, (uint8_t *)tconfig, sizeof(motor_config_typedef));
 }
+

@@ -41,7 +41,7 @@
 
 #include "bsp_common.h"
 
-#define MAX_NAME_LEN                        8
+#define MAX_NAME_LEN    8
 
 struct BSP_FLASH
 {
@@ -49,15 +49,14 @@ struct BSP_FLASH
 
     uint32_t addr;
     uint32_t len;
-    
+
     struct BSP_FLASH *next;
 };
 
-void                BSP_Flash_Init      (struct BSP_FLASH *part, const char *name, uint32_t addr, uint32_t size);
-int                 BSP_Flash_Read      (const struct BSP_FLASH *part, uint32_t relative_addr, uint8_t *buff, uint32_t size);
-int                 BSP_Flash_Write     (const struct BSP_FLASH *part, uint32_t relative_addr, const uint8_t *buff, uint32_t size);
-int                 BSP_Flash_Erase     (const struct BSP_FLASH *part, uint32_t relative_addr, uint32_t size);
-struct BSP_FLASH *  BSP_Flash_GetHandle (const char *part_name);
+void BSP_Flash_Init(struct BSP_FLASH *part, const char *name, uint32_t addr, uint32_t size);
+int BSP_Flash_Read(const struct BSP_FLASH *part, uint32_t relative_addr, uint8_t *buff, uint32_t size);
+int BSP_Flash_Write(const struct BSP_FLASH *part, uint32_t relative_addr, const uint8_t *buff, uint32_t size);
+int BSP_Flash_Erase(const struct BSP_FLASH *part, uint32_t relative_addr, uint32_t size);
+struct BSP_FLASH *BSP_Flash_GetHandle(const char *part_name);
 
 #endif
-

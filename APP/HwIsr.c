@@ -13,42 +13,13 @@
 #include "tim.h"
 #include "spi.h"
 #include "usart.h"
+
 #include "mgesc_task.h"
-#include "user_config.h"
-
-#define ADC_BUFFER_SIZE 4   // (ADC1 channel number + ADC2 channel number) / 2
-uint32_t adc_regular_buffer[ADC_BUFFER_SIZE] = {0.0f};
-
-void mgesc_peripheral_start(void)
-{
-    HAL_ADCEx_Calibration_Start(&hadc2, ADC_SINGLE_ENDED);
-    HAL_ADCEx_Calibration_Start(&hadc1, ADC_SINGLE_ENDED);
-    HAL_Delay(1);
-    HAL_ADCEx_InjectedStart_IT(&hadc2);
-    HAL_ADCEx_InjectedStart_IT(&hadc1);
-    HAL_Delay(1);
-    HAL_ADCEx_MultiModeStart_DMA(&hadc1, (uint32_t *)adc_regular_buffer, ADC_BUFFER_SIZE);
-    HAL_Delay(1);
-
-    HAL_TIM_Base_Start_IT(&htim6);  // ADC regular trigger conversion source  4kHz
-
-    HAL_TIM_Base_Start(&htim4); // LCD_BLK  1kHz
-    TIM_CCxChannelCmd(TIM4, TIM_CHANNEL_2, TIM_CCx_ENABLE);
-    
-
-    // HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL); // 开启编码器模式
-    // HAL_TIM_Base_Start_IT(&htim3);                  // 开启编码器的中断
-
-    
-    
-    __HAL_SPI_ENABLE(&hspi3);   // LCD
-    __HAL_SPI_ENABLE(&hspi1);   // ENCODER
-}
+#include "bsp_timer.h"
 
 
 uint16_t EncoderCount = 0;
 uint16_t Diretion = 0;
-
 uint16_t error_adc_cnt=0;
 
 void HAL_ADC_ErrorCallback(ADC_HandleTypeDef *hadc)
@@ -65,20 +36,19 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
     }
     else if (htim->Instance == TIM6)
     {
+        BSP_Timer_Handler(1);
+
         // Diretion = __HAL_TIM_IS_TIM_COUNTING_DOWN(&htim3);
         // EncoderCount = __HAL_TIM_GET_COUNTER(&htim3);
-        // BSP_Timer_Handler(1);
+        
     }
 }
-
 
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
     if (hadc->Instance == ADC1)
     {
 
-        
-        // Get_PotentiometerValue(tempValue);
     }
 }
 
@@ -92,8 +62,8 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
-    // if (GPIO_Pin == ABZ_Z_Pin)
-    // {
-    //     __HAL_TIM_SetCounter(&htim3, 0); // 清空计数值
-    // }
+    if (GPIO_Pin == ABZ_Z_Pin)
+    {
+        // __HAL_TIM_SetCounter(&htim3, 0); // 清空计数值
+    }
 }

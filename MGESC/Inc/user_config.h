@@ -15,8 +15,12 @@
 #include "mgesc_state.h"
 
 // flash write config
-#define USER_CONFIG_ADDR                    0x0807A000
-#define USER_CONFIG_FLAG                    0xAAAA5555
+#define USER_CONFIG_VERSION_MAIN            (0x01U)         /**< [15:8] main version */
+#define USER_CONFIG_VERSION_SUB             (0x00U)         /**< [ 7:0] sub version */
+#define USER_CONFIG_VERSION                 ((USER_CONFIG_VERSION_MAIN << 8) | (USER_CONFIG_VERSION_SUB))
+#define USER_CONFIG_FLASH_ADDR              0x0801F800U     // main page
+#define USER_CONFIG_FLASH_ADDR_BAK          0x0801F000U     // sub page
+#define USER_CONFIG_SECRET_KEY              0x55AA55AAU
 
 // loop control config
 #define DEADTIME_COMP                       (DEAD_TIME)
@@ -26,8 +30,9 @@
 #define MGESC_PWM_PERIOD                    (1.0f / MGESC_PWM_FREQ)         // [s]
 #define CURRENT_CONTROL_FREQ                (MGESC_PWM_FREQ)                // [1div]
 #define CURRENT_CONTROL_PERIOD              (1.0f / CURRENT_CONTROL_FREQ)   // [s]
-#define CURRENT_BANDWIDTH                   400                             // [Hz]
 #define CONTROLLER_PERIOD                   (CURRENT_CONTROL_PERIOD)
+#define CURRENT_BANDWIDTH                   400                             // [Hz] 通常取采样频率的1/10到1/20
+#define DEFAULT_PLL_BANDWIDTH               1000                            // [Hz]
 
 // mt6816 config
 #define ENCODER_CPR                         16384                           // 
@@ -36,6 +41,7 @@
 #define ENCODER_SAMPLE_PERIOD               (CURRENT_CONTROL_PERIOD)        // 
 
 // ADC sample config
+#define ADC_REGULAR_BUFFER_SIZE             4                               // (ADC1 channel number + ADC2 channel number) / 2
 #define V_REG                               3.3f                            // 
 #define CURRENT_SHUNT_RES                   0.005f                          // 
 #define CURRENT_AMP_GAIN                    20.0f                           // 
@@ -43,6 +49,10 @@
 #define VIN_R2                              15000.0f + 15000.0f             // 
 #define CURRENT_TO_ADC_FACTOR               ((V_REG / 4095.0f) / (CURRENT_SHUNT_RES * CURRENT_AMP_GAIN))
 #define VOLTAGE_TO_ADC_FACTOR               (((VIN_R2 + VIN_R1) / VIN_R1) * (V_REG / 4095.0f))
+#define DEFAULT_ADC_IA_OFFSET               2061            // 
+#define DEFAULT_ADC_IB_OFFSET               2056            // 
+#define DEFAULT_ADC_IC_OFFSET               2086            // 
+#define DEFAULT_ADC_IBUS_OFFSET             2038            // 
 #define ADC_RAW_IA_GET()                    (ADC1->JDR1)    // 
 #define ADC_RAW_IB_GET()                    (ADC2->JDR1)    // 
 #define ADC_RAW_IC_GET()                    (ADC2->JDR2)    // 
@@ -53,17 +63,13 @@
 #define MGESC_INJECT_VOLTAGE                3.0f            // [V]
 #define DEFAULT_CALIBRATION_ERPM            2000.0f         // [rpm]
 #define DEFAULT_CALIBRATION_FREQUENCY       1000.0f         // [kHz]
-#define DEFAULT_CALIBRATION_CURRENT         10.0f           // [A]
-
-//
+#define DEFAULT_CALIBRATION_CURRENT         8.0f            // [A]
+#define DEFAULT_MAX_DUTY_CYCLE              0.95f
 #define DIR_FORWARD                         0               // 正向
 #define DIR_REVERSE                         1               // 反向
 #define DEFAULT_CURRENT_SAMPLE_DIR          DIR_REVERSE     // 电流采样方向取反
 #define DEFAULT_ENCODER_DIR                 DIR_FORWARD     // related to v&w phase
-#define DEFAULT_ADC_IA_OFFSET               2061            // 
-#define DEFAULT_ADC_IB_OFFSET               2056            // 
-#define DEFAULT_ADC_IC_OFFSET               2086            // 
-#define DEFAULT_ADC_IBUS_OFFSET             2038            // 
+
 
 // Motor type config
 #define MOTOR_TYPE_2312s 1
@@ -115,15 +121,13 @@
 #define DEFAULT_TORQUE_CONSTANT             1.0f            // [Nm/A] 转矩常数 
 
 // default pi & acc
-#define DEFAULT_VEL_KP                      0.1f            // 
-#define DEFAULT_VEL_KI                      1.0f            // 
+#define DEFAULT_VEL_KP                      0.09f           // 
+#define DEFAULT_VEL_KI                      88.0f           // 
 #define DEFAULT_POS_KP                      0.5f            // 
-#define DEFAULT_TORQUE_RAMP_RATE            5.0f            // 
-#define DEFAULT_VELOCITY_RAMP_RATE          10000.0f        //
-#define DEFAULT_POSITION_RAMP_RATE          30.0f           //
-#define DEFAULT_CURRENT_RAMP_RATE           300.0f          //
-
-#define DEFAULT_PLL_BANDWIDTH               1000            // 
+#define DEFAULT_TORQUE_RAMP_RATE            5.0f            // [Nm/s]
+#define DEFAULT_VELOCITY_RAMP_RATE          1000.0f         // [rad/s^2]
+#define DEFAULT_POSITION_RAMP_RATE          30.0f           // [rad/s]
+#define DEFAULT_CURRENT_RAMP_RATE           300.0f          // [A/s]
 
 #define OFFSET_LUT_SIZE                     128             // 
 
@@ -135,7 +139,7 @@ void set_motor_mech_param(motor_config_typedef *tconfig, float inertia);
 void set_current_loop_bandwidth(motor_config_typedef *tconfig, float bandwidth);
 void set_velocity_loop_param(motor_config_typedef *tconfig, float kp, float ki);
 
-void write_user_config(motor_config_typedef *tconfig);
+void flash_user_config_write(motor_config_typedef *tconfig);
 
-void lcd_display_motor_param(void);
+
 #endif

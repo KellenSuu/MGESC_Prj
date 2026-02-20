@@ -32,13 +32,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "HwIsr.h"
-#include "mgesc_task.h"
-#include "lcd.h"
-#include "display.h"
-#include "vofa.h"
-#include "user_config.h"
-
+#include "AppStateMachine.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -70,7 +64,7 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-uint16_t adc_regular_raw_temp[8];
+
 /* USER CODE END 0 */
 
 /**
@@ -125,37 +119,10 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-
-  mgesc_peripheral_start();
-
-  LCD_Init();
-  LCD_Fill(0, 0, LCD_W, LCD_H, BLACK);
-  LCD_BLK_Set(500);
-  display();  // UI display
-
-  mgesc_motor_init();
-
+  AppStateMachine_Init();
   while (1)
   {
-//    HAL_Delay(10);
-
-    adc_regular_raw_temp[0] = ADC2_RAW_RP_GET();
-    adc_regular_raw_temp[1] = ADC2_RAW_VA_GET();
-    adc_regular_raw_temp[2] = ADC2_RAW_VC_GET();
-    adc_regular_raw_temp[3] = ADC2_RAW_NTC2_GET();
-
-    adc_regular_raw_temp[4] = ADC1_RAW_VREF_GET();
-    adc_regular_raw_temp[5] = ADC1_RAW_VB_GET();
-    adc_regular_raw_temp[6] = ADC1_RAW_NTC3_GET();
-    adc_regular_raw_temp[7] = ADC1_RAW_NTC1_GET();
-
-    vofa_send_data(0, ADC_RAW_IA_GET());
-    vofa_send_data(1, ADC_RAW_IB_GET());
-    vofa_send_data(2, ADC_RAW_IC_GET());
-    vofa_send_data(3, ADC_RAW_VBUS_GET());
-
-    vofa_sendframetail();
-
+    AppStateMachine_Process();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

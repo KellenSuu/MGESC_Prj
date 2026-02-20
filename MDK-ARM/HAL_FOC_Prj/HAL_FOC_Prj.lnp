@@ -53,6 +53,11 @@
 "hal_foc_prj\usbd_ctlreq.o"
 "hal_foc_prj\usbd_ioreq.o"
 "hal_foc_prj\usbd_cdc.o"
+"hal_foc_prj\bsp_flash_port.o"
+"hal_foc_prj\bsp_key.o"
+"hal_foc_prj\bsp_led.o"
+"hal_foc_prj\bsp_timer.o"
+"hal_foc_prj\bsp_ws2812.o"
 "hal_foc_prj\display.o"
 "hal_foc_prj\lcd.o"
 "hal_foc_prj\controller.o"
@@ -64,6 +69,10 @@
 "hal_foc_prj\debug.o"
 "hal_foc_prj\hwisr.o"
 "hal_foc_prj\vofa.o"
+"hal_foc_prj\appinterface.o"
+"hal_foc_prj\appsetupwizard.o"
+"hal_foc_prj\appstatemachine.o"
+"hal_foc_prj\apptask.o"
 --strict --scatter "HAL_FOC_Prj\HAL_FOC_Prj.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

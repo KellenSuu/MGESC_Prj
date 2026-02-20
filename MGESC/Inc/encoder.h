@@ -15,6 +15,7 @@
 
 // #define ENCODER_CPR_TO_RAD (M_2PI / ENCODER_CPR)
 
+int mt6816_read(int *raw);
 int sensor_absolute_read(mgesc_motor_typedef *tmgesc);
 
 #endif

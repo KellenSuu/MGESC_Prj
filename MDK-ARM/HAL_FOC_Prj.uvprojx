@@ -3413,6 +3413,33 @@
         </Group>
         <Group>
           <GroupName>BSP</GroupName>
+          <Files>
+            <File>
+              <FileName>bsp_flash_port.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\bsp_flash_port.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_key.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\bsp_key.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\bsp_led.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_timer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\bsp_timer.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_ws2812.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\bsp_ws2812.c</FilePath>
+            </File>
+          </Files>
         </Group>
         <Group>
           <GroupName>LCD</GroupName>
@@ -3484,6 +3511,26 @@
               <FileName>vofa.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\vofa+\vofa.c</FilePath>
+            </File>
+            <File>
+              <FileName>AppInterface.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\APP\AppInterface.c</FilePath>
+            </File>
+            <File>
+              <FileName>AppSetupWizard.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\APP\AppSetupWizard.c</FilePath>
+            </File>
+            <File>
+              <FileName>AppStateMachine.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\APP\AppStateMachine.c</FilePath>
+            </File>
+            <File>
+              <FileName>AppTask.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\APP\AppTask.c</FilePath>
             </File>
           </Files>
         </Group>
