@@ -83,8 +83,11 @@ void motor_config_init(motor_config_typedef *tconfig)
     //     return;
     // }
 
-    tconfig->sensor_mode = SENSOR_MODE_OPENLOOP;
-    tconfig->control_mode = CONTROL_MODE_CURRENT_OPENLOOP;
+
+    tconfig->sensored_type      = SENSORED_TYPE_MT6816;
+    tconfig->sensorless_type    = SENSORLESS_TYPE_SCVM;
+    tconfig->sensor_mode        = SENSOR_MODE_OPENLOOP;
+    tconfig->control_mode       = CONTROL_MODE_CURRENT_OPENLOOP;
 
     tconfig->current_sample_dir = DEFAULT_CURRENT_SAMPLE_DIR;
     tconfig->motor_spin_dir     = DIR_FORWARD;
@@ -98,11 +101,13 @@ void motor_config_init(motor_config_typedef *tconfig)
     tconfig->adc_offsets[3]     = DEFAULT_ADC_IBUS_OFFSET;
 
     tconfig->motor_pole_pairs   = DEFAULT_MOTOR_PP;
+    tconfig->motor_pole_pairs_inv   = 1.0f / (float)DEFAULT_MOTOR_PP;
     tconfig->motor_rs           = DEFAULT_MOTOR_R;
     tconfig->motor_ld           = DEFAULT_MOTOR_Ld;
     tconfig->motor_lq           = DEFAULT_MOTOR_Lq;
     tconfig->motor_lq_diff_ld   = tconfig->motor_lq - tconfig->motor_ld;
     tconfig->motor_flux_linkage = DEFAULT_FLUX_LINKAGE;
+    tconfig->motor_flux_linkage_inv = 1.0f / (float)DEFAULT_FLUX_LINKAGE;
     tconfig->max_duty_cycle     = DEFAULT_MAX_DUTY_CYCLE;
     tconfig->calibrate_current  = DEFAULT_CALIBRATION_CURRENT;
     tconfig->calibrate_frequency = DEFAULT_CALIBRATION_FREQUENCY;
@@ -144,12 +149,19 @@ void set_motor_elec_param(motor_config_typedef *tconfig, float rs, float ld, flo
     tconfig->motor_ld = ld;
     tconfig->motor_lq = lq;
     tconfig->motor_flux_linkage = flux;
-
+    if (flux != 0)
+        tconfig->motor_flux_linkage_inv = 1 / flux;
+    else 
+        tconfig->motor_flux_linkage_inv = flux;
+    
     if (flux > 1e-6f)
     {
         tconfig->torque_constant =
-                1.5f * tconfig->motor_pole_pairs * tconfig->motor_flux_linkage;
+        1.5f * tconfig->motor_pole_pairs * tconfig->motor_flux_linkage;
     }
+
+    float show_values[5] = {rs,ld,lq,flux,tconfig->torque_constant};
+    display_update(show_values);    // debug
 }
 
 /**

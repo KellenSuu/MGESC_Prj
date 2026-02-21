@@ -3492,6 +3492,11 @@
               <FileType>1</FileType>
               <FilePath>..\MGESC\user_config.c</FilePath>
             </File>
+            <File>
+              <FileName>observer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\MGESC\observer.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

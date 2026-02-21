@@ -1,0 +1,6 @@
+r
+halt
+loadfile "c:\Users\Su\Desktop\HAL_FOC_Prj\MDK-ARM\build\HAL_FOC_Prj\HAL_FOC_Prj.hex"
+r
+go
+exit

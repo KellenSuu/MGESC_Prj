@@ -2,11 +2,11 @@
       1576          0          0          0        316          0   adc.o
        262          0          0          0        204          0   appinterface.o
        552          0          0          0         12          0   appstatemachine.o
-      1668          0          0          1        101          0   apptask.o
+      1724          0          0          1        101          0   apptask.o
        742          0          0          0          4          0   bsp_key.o
        378          0          0          0          4          0   bsp_led.o
        506          0          0          0          4          0   bsp_timer.o
-      1950          0          0          0          0          0   controller.o
+      1944          0          0          0          0          0   controller.o
         94          0          0          0         40          0   cordic.o
        108          0          0          0         36          0   crc.o
        246          0          0          0         20          0   dac.o
@@ -21,7 +21,8 @@
        152          0          0          0          2          0   hwisr.o
       1880          0      13300          0          0          0   lcd.o
        234          0          0          4          0          0   main.o
-      3210          0          0          0        640          0   mgesc_task.o
+      3272          0          0          0        652          0   mgesc_task.o
+       722          0          0          0          0          0   observer.o
        508          0          0          0        296          0   spi.o
         64          0        472          0       1536          0   startup_stm32g431xx.o
        288          0          0          8          4          0   stm32g4xx_hal.o
@@ -60,7 +61,7 @@
       3136          0          0          0          1          0   usbd_ctlreq.o
        572          0         66         80        512          0   usbd_desc.o
        232          0          0          0          0          0   usbd_ioreq.o
-       380          0          0          0          0          0   user_config.o
+       416          0          0          0          0          0   user_config.o
        200          0          0          0       1026          0   vofa.o
 Object Totals
 
@@ -68,8 +69,8 @@ Memory Map of the image
 
 	Load Region LR_IROM1 
 
-		Execution Region ER_IROM1 (Exec base: 0x08000000, Size: 0x00019748, Max: 0x00020000, END)
+		Execution Region ER_IROM1 (Exec base: 0x08000000, Size: 0x00019AB0, Max: 0x00020000, END)
 
-		Execution Region RW_IRAM1 (Exec base: 0x20000000, Size: 0x00002838, Max: 0x00008000, END)
+		Execution Region RW_IRAM1 (Exec base: 0x20000000, Size: 0x00002848, Max: 0x00008000, END)
 
 Image component sizes

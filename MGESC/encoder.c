@@ -210,7 +210,7 @@ int sensor_absolute_read(mgesc_motor_typedef *tmgesc)
         tencoder->elec_rad -= M_2PI;
     }
 
-	// 速度计算 (使用五点差分法/滑动窗口思想)
+	/* 速度计算 (使用五点差分法/滑动窗口思想) */
 	// 使用fir和iir滤波计算速度
 	tencoder->delta_cnt = (tencoder->cnt - tencoder->cnt_prev[0]);
 	for (int i = 0; i < 4; i++)
@@ -234,7 +234,8 @@ int sensor_absolute_read(mgesc_motor_typedef *tmgesc)
     float vel = tencoder->delta_cnt * 0.2f * CURRENT_CONTROL_FREQ * tmgesc->config.cpr_to_rad;
     // 对速度进行一阶低通滤波
     UTILS_LP_FAST(tencoder->mech_vel, vel, 0.15f);
-    // 转换单位：电角速度、转速(RPM)、机械位置
+
+    // 转换单位：电角速度、转速(RPM)、机械位置 (数值)
 	tencoder->elec_vel = tencoder->mech_vel * tmgesc->config.motor_pole_pairs;
 	tencoder->mech_rpm = RADPS_TO_RPM * (tencoder->mech_vel);
 	tencoder->mech_pos = tencoder->mech_rad;
@@ -243,3 +244,43 @@ int sensor_absolute_read(mgesc_motor_typedef *tmgesc)
 }
 
 
+/**
+ * @brief 观测器有感类型设置
+ * @param tmgesc 
+ * @param mode 
+ */
+void observer_sensored_type_set(mgesc_motor_typedef *tmgesc, motor_sensored_type_e type)
+{
+    motor_config_typedef *tconfig = &tmgesc->config;
+
+    if (type != tconfig->sensored_type) 
+    {
+       tconfig->sensored_type = type;
+    }
+    else
+    {
+        return;
+    }
+
+    switch (type)
+    {
+    case SENSORED_TYPE_HALL:
+
+        break;
+
+    case SENSORED_TYPE_INCREMENTAL_ENCODER:
+
+        break;
+
+    case SENSORED_TYPE_ABSOLUTE_ENCODER:
+    
+        break;
+
+    case SENSORED_TYPE_MT6816:
+    
+        break;
+
+    default:
+        break;
+    }
+}

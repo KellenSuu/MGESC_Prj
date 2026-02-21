@@ -119,6 +119,8 @@ virtualFolder:
         - path: ../MGESC/user_config.c
         - path: ../MGESC/foc_calc.c
         - path: ../MGESC/controller.c
+        - path: ../MGESC/observer.c
+        - path: ../MGESC/calibration.c
       folders: []
     - name: APP
       files:
@@ -131,7 +133,8 @@ virtualFolder:
         - path: ../APP/Debug.c
       folders: []
     - name: Identification
-      files: []
+      files:
+        - path: ../Identification/Identification.lib
       folders: []
     - name: ::CMSIS
       files: []
@@ -351,8 +354,8 @@ targets:
         baseAddr: ""
         bin: ""
         cpuInfo:
-          cpuName: "null"
-          vendor: "null"
+          cpuName: STM32G431CB
+          vendor: ST
         otherCmds: ""
         proType: 1
         speed: 8000
@@ -366,4 +369,4 @@ targets:
         resetMode: default
         runAfterProgram: true
         speed: 4000
-    uploader: STLink
+    uploader: JLink

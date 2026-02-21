@@ -16,11 +16,11 @@
 
 void mgesc_motor_init(void);
 
-int mgesc_state_set(mgesc_state_e state);
+int mgesc_state_set(mgesc_motor_typedef *tmgesc, mgesc_state_e state);
 mgesc_state_e mgesc_state_get(void);
 
-void mgesc_sensor_mode_set(motor_sensor_mode_e mode);
-void mgesc_control_mode_set(motor_control_mode_e mode, float input);
+void mgesc_sensor_mode_set(mgesc_motor_typedef *tmgesc, motor_sensor_mode_e mode);
+void mgesc_control_mode_set(mgesc_motor_typedef *tmgesc, motor_control_mode_e mode, float input);
 
 void MGESC_IRQ_Handler(void);
 

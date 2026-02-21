@@ -75,7 +75,7 @@ void AppStateMachine_ProcessHwInitialization(void)
         LCD_BLK_Set(500);
 
 
-        mgesc_state_set(MGESC_STATE_INIT);
+        mgesc_state_set(&mgesc, MGESC_STATE_INIT);
     }
 
     if (MgescState >= MGESC_STATE_FAULT_NOW)
@@ -135,6 +135,8 @@ void AppStateMachine_ProcessApplicationInitialization(void)
                    TIMER_TYPE_SOFTWARE);
     BSP_Timer_Start(&soft_timer2);
 
+    mgesc.controller.open_loop_power_q = 1.0f;   //debug
+
     AppStateMachine_Request(APP_STATE_RUNNING);
 }
 
@@ -180,9 +182,9 @@ static void SoftTimer1_Callback(void *user_data)
     adc_regular_raw_temp[6] = ADC1_RAW_NTC3_GET();
     adc_regular_raw_temp[7] = ADC1_RAW_NTC1_GET();
 
-    ret = mt6816_read(&raw);
-    vofa_send_data(0, raw);
-    vofa_sendframetail();
+    // ret = mt6816_read(&raw);
+    // vofa_send_data(0, raw);
+    // vofa_sendframetail();
 
     // RGB_LoopColor(6000);
 
@@ -194,8 +196,7 @@ static void SoftTimer1_Callback(void *user_data)
         if (CurrentPR <= 300)
         {
             PR_state = 0;
-            // mgesc_control_mode_set(CONTROL_MODE_IDLE, 0.0f);
-            set_controller_open_mode(&mgesc, CONTROL_MODE_CURRENT_OPENLOOP, 0.0f, 0.0f, 0.0f, 0.0f);
+            mgesc_control_mode_set(&mgesc, CONTROL_MODE_IDLE, 0.0f);
         }
         else if (CurrentPR >= 500)
         {
@@ -204,8 +205,7 @@ static void SoftTimer1_Callback(void *user_data)
                 return;
             }
             speed = (CurrentPR - 500) / (4095.0f - 500.0f) * 2000.0f;
-            // mgesc_control_mode_set(CONTROL_MODE_CURRENT_OPENLOOP, speed);
-            set_controller_open_mode(&mgesc, CONTROL_MODE_CURRENT_OPENLOOP, 0.0f, 3.0f, speed, 0.0f);
+            mgesc_control_mode_set(&mgesc, CONTROL_MODE_CURRENT_OPENLOOP, speed);
         }
         else
         {
@@ -297,15 +297,15 @@ static void Key_Event_Callback(uint8_t id, KEY_EVENT event)
         {
             if (MgescState == MGESC_STATE_STOP)
             {
-                res = mgesc_state_set(MGESC_STATE_START);
+                res = mgesc_state_set(&mgesc, MGESC_STATE_START);
             }
             else if (MgescState == MGESC_STATE_RUNNING)
             {
-                res = mgesc_state_set(MGESC_STATE_STOP);
+                res = mgesc_state_set(&mgesc, MGESC_STATE_STOP);
             }
             else if (MgescState == MGESC_STATE_OFF)
             {
-                res = mgesc_state_set(MGESC_STATE_START);
+                res = mgesc_state_set(&mgesc, MGESC_STATE_START);
             }
         }
         break;
@@ -313,7 +313,7 @@ static void Key_Event_Callback(uint8_t id, KEY_EVENT event)
     case 2:
         if (event == KEY_CLICK)
         {
-            res = mgesc_state_set(MGESC_STATE_DETECTING);
+            res = mgesc_state_set(&mgesc, MGESC_STATE_DETECTING);
         }
         break;
 

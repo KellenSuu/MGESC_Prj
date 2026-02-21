@@ -29,12 +29,39 @@ typedef enum
 
 typedef enum
 {
+	CALIBRATE_STATE_OFF = 0,            //
+	CALIBRATE_STATE_START,              // 
+	CALIBRATE_STATE_ADC_OFFSET,         //
+	CALIBRATE_STATE_RESISTANCE,			// 
+	CALIBRATE_STATE_INDUCTANCE,			// 
+	CALIBRATE_STATE_FLUX_LINKAGE,		// 
+	CALIBRATE_STATE_INERTIA,			// 
+    CALIBRATE_STATE_ENCODER,            // 
+	CALIBRATE_STATE_HALL_SENSOR,        // 
+	CALIBRATE_STATE_COGGING_EFFECT,		// 
+	CALIBRATE_STATE_DONE,				// 
+	CALIBRATE_STATE_ERROR,				// 
+} motor_calibration_state_e;
+
+typedef enum
+{
+	SENSORED_TYPE_HALL,					// 
+	SENSORED_TYPE_INCREMENTAL_ENCODER,	// 
+	SENSORED_TYPE_ABSOLUTE_ENCODER,		// 
+	SENSORED_TYPE_MT6816,				// 
+} motor_sensored_type_e;
+
+typedef enum
+{
+	SENSORLESS_TYPE_SCVM,				// 
+	SENSORLESS_TYPE_FLUX,				// 
+} motor_sensorless_type_e;
+
+typedef enum
+{
 	SENSOR_MODE_OPENLOOP,				// 
+	SENSOR_MODE_SENSORED,				// 
 	SENSOR_MODE_SENSORLESS,				// 
-	SENSOR_MODE_HALL,					// 
-	SENSOR_MODE_ABSOLUTE_ENCODER,		// 
-	SENSOR_MODE_INCREMENTAL_ENCODER,	// 
-	SENSOR_MODE_MT6816,					// 
 } motor_sensor_mode_e;
 
 typedef enum
@@ -49,27 +76,6 @@ typedef enum
 	CONTROL_MODE_POS,					// 
 	CONTROL_MODE_POS_RAMP,				// 
 } motor_control_mode_e;
-
-// typedef enum
-// {
-// 	CALIBRATE_MODE_IDLE = 0,			// 
-// 	CALIBRATE_MODE_ADC_OFFSET,			// 
-// 	CALIBRATE_MODE_MOTOR_PARAM,			// 
-// 	CALIBRATE_MODE_ENCODER,				// 
-// 	CALIBRATE_MODE_HALL_SENSOR,			// 
-// 	CALIBRATE_MODE_COGGING_EFFECT,		// 
-// } motor_calibration_mode_e;
-
-typedef enum
-{
-	CALIBRATE_STATE_START = 0,			// 
-	CALIBRATE_STATE_RESISTANCE,			// 
-	CALIBRATE_STATE_INDUCTANCE,			// 
-	CALIBRATE_STATE_FLUX_LINKAGE,		// 
-	CALIBRATE_STATE_INERTIA,			// 
-	CALIBRATE_STATE_DONE,				// 
-	CALIBRATE_STATE_ERROR,				// 
-} motor_calibration_state_e;
 
 /****************** typedef struct ******************/
 typedef struct
@@ -105,21 +111,14 @@ typedef struct
 
 typedef struct
 {
-    float Rs;                   	// [Ohm] Stator resistance
-    float Ld;                   	// [H] D-axis inductance
-    float Lq;                   	// [H] Q-axis inductance
-    float flux;                 	// [Wb] Motor permanent magnet flux linkage
-    float dt;                   	// [s] Sample period of the observer
-
     float flux_kp;              	// Flux observer proportional gain
     float flux_ki;              	// Flux observer integral gain
     float pll_kp;               	// PLL proportional gain for angle tracking
     float pll_ki;               	// PLL integral gain for angle tracking
     float pll_int;              	// [rad] PLL integral state (internal)
     float pll_theta;            	// [rad] Estimated angle from PLL
-
-    float estimate_elec_vel;    	// [rad/s] Estimated electrical velocity
-    float estimate_mech_vel;    	// [rad/s] Estimated mechanical velocity
+    float flux_max;                 // 
+    float flux_min;                 // 
 
     float Ialpha_filter;        	// [A] Filtered alpha-axis current
     float Ibeta_filter;         	// [A] Filtered beta-axis current
@@ -127,8 +126,14 @@ typedef struct
     float Ubeta_integral;       	// Beta-axis voltage integration (Stator Flux)
     float Err_alpha;            	// Alpha-axis estimation error
     float Err_beta;             	// Beta-axis estimation error
-    float PhiEstimate;          	// [Wb] Estimated magnitude of flux linkage
+    float PhiVoltA, PhiVoltB;       // [Wb] α-β Volt φ
+    float PhiVoltA_integral, PhiVoltB_integral;
+    float PhiActiveA, PhiActiveB;   // [Wb] α-β Active φ
     float theta;                	// [rad] Final estimated rotor electrical position
+
+    float estimate_elec_vel;    	// [rad/s] Estimated electrical velocity
+    float estimate_mech_vel;    	// [rad/s] Estimated mechanical velocity
+
 } motor_flux_observer_typedef;
 
 typedef struct
@@ -152,8 +157,6 @@ typedef struct
 
 typedef struct
 {
-	motor_control_mode_e mode_prev;	// last control mode
-
 	// input reference value
 	float input_torque;
 	float input_velocity;
@@ -195,6 +198,8 @@ typedef struct
 
 typedef struct
 {
+    motor_sensored_type_e sensored_type;
+    motor_sensorless_type_e sensorless_type;
 	motor_sensor_mode_e sensor_mode;
 	motor_control_mode_e control_mode;
 
@@ -207,12 +212,14 @@ typedef struct
 	float cpr_to_rad;				// 编码器分辨率转弧度
 
 	int motor_pole_pairs;	   		// 极对数
-	float motor_rs;			   		// [Ohm] 相电阻
-	float motor_ld;			   		// [H] D轴电感
-	float motor_lq;			   		// [H] Q轴电感
-	float motor_lq_diff_ld;	   		// lq - ld
-	float motor_flux_linkage;  		// [Vs] 磁链
-	
+    float motor_pole_pairs_inv;     // 1/极对数 (加快计算)
+	float motor_rs;			   		// [Ohm] Stator resistance 相电阻
+	float motor_ld;			   		// [H] D-axis inductance D轴电感
+	float motor_lq;			   		// [H] Q-axis inductance Q轴电感
+	float motor_lq_diff_ld;	   		// [H] Lq - Ld
+	float motor_flux_linkage;  		// [Wb] 磁链 Motor permanent magnet flux linkage
+    float motor_flux_linkage_inv;   // 1/磁链 (加快计算)
+
 	float max_duty_cycle;	   		// 占空比限制
 	float calibrate_frequency; 		// [Hz] 校准频率 
 	float calibrate_current;   		// [A] 校准电流 
@@ -242,7 +249,7 @@ typedef struct
 
 	uint16_t flash_write_cnt;
 	uint32_t config_secret_key;		// 
-	uint32_t crc_check;				// 必须放在最后，
+	uint32_t crc_check;				// 必须放在最后
 } motor_config_typedef;				// User config typedef
 
 typedef struct
@@ -250,11 +257,11 @@ typedef struct
 	mgesc_state_e 				mgesc_state;
 	motor_calibration_state_e 	calib_state;
 
-	motor_foc_calc_typedef 		foc;
-	motor_flux_observer_typedef flux_observer;
-	motor_scvm_observer_typedef scvm_observer;
-	motor_controller_typedef 	controller;
+	motor_scvm_observer_typedef obs_scvm;
+	motor_flux_observer_typedef obs_flux;
 	motor_encoder_typedef 		encoder;
+	motor_foc_calc_typedef 		foc;
+	motor_controller_typedef 	controller;
 	motor_config_typedef 		config;
 
 	uint32_t state_init_cnt;

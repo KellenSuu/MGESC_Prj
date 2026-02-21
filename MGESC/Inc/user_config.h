@@ -63,7 +63,7 @@
 #define MGESC_INJECT_VOLTAGE                3.0f            // [V]
 #define DEFAULT_CALIBRATION_ERPM            2000.0f         // [rpm]
 #define DEFAULT_CALIBRATION_FREQUENCY       1000.0f         // [kHz]
-#define DEFAULT_CALIBRATION_CURRENT         8.0f            // [A]
+#define DEFAULT_CALIBRATION_CURRENT         10.0f           // [A]
 #define DEFAULT_MAX_DUTY_CYCLE              0.95f
 #define DIR_FORWARD                         0               // 正向
 #define DIR_REVERSE                         1               // 反向

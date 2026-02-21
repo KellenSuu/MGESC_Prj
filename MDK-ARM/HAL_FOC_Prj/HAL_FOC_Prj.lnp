@@ -66,6 +66,7 @@
 "hal_foc_prj\foc_calc.o"
 "hal_foc_prj\mgesc_task.o"
 "hal_foc_prj\user_config.o"
+"hal_foc_prj\observer.o"
 "hal_foc_prj\debug.o"
 "hal_foc_prj\hwisr.o"
 "hal_foc_prj\vofa.o"

@@ -14,15 +14,13 @@
 #include "main.h"
 #include "mgesc_state.h"
 
-void motor_controller_init(mgesc_motor_typedef *tmotor);
+void motor_controller_init(mgesc_motor_typedef *tmgesc);
+float controller_loop(mgesc_motor_typedef *tmgesc, float mech_pos, float mech_vel);
 
-void set_controller_open_mode(mgesc_motor_typedef *tmotor, motor_control_mode_e mode,
+void controller_open_mode_set(mgesc_motor_typedef *tmgesc, motor_control_mode_e mode,
     float power_d, float power_q, float velocity, float position
 );
-
-void set_controller_close_mode(mgesc_motor_typedef *tmotor, motor_control_mode_e mode, float setpoint);
-
-float controller_loop(mgesc_motor_typedef *tmotor, float mech_pos, float mech_vel);
+void controller_close_mode_set(mgesc_motor_typedef *tmgesc, motor_control_mode_e mode, float setpoint);
 
 
 #endif /* _CONTROLLER_H */
