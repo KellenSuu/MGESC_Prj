@@ -138,14 +138,6 @@ void AppStateMachine_ProcessApplicationInitialization(void)
 
     mgesc.controller.open_loop_power_q = 3.0f;   //debug
 
-    
-
-    can_TxData[0] = 0xA5;
-    bsp_CAN_SendDataFrame(&hfdcan1, 0x200, can_TxData, 1);
-    bsp_CAN_SendDataFrame(&hfdcan1, 0x200, can_TxData, 1);
-    bsp_CAN_SendDataFrame(&hfdcan1, 0x200, can_TxData, 1);
-
-
     AppStateMachine_Request(APP_STATE_RUNNING);
 }
 
@@ -213,7 +205,14 @@ static void SoftTimer1_Callback(void *user_data)
                 return;
             }
             speed = (CurrentPR - 500) / (4095.0f - 500.0f) * 2000.0f;
-            mgesc_control_mode_set(&mgesc, CONTROL_MODE_CURRENT_OPENLOOP, speed);
+            // mgesc_control_mode_set(&mgesc, CONTROL_MODE_CURRENT_OPENLOOP, speed);
+
+            mgesc_control_mode_set(&mgesc, CONTROL_MODE_CURRENT_OPENLOOP, can_fbmsg.target_current);
+
+            can_fbmsg.angle = mgesc.controller.open_loop_position;
+            can_fbmsg.rpm = mgesc.controller.open_loop_velocity;
+            can_fbmsg.current = mgesc.controller.open_loop_power_q;
+            can_fbmsg.fault_code = mgesc.mgesc_state;
         }
         else
         {

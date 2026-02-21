@@ -14,6 +14,5 @@
 #include "main.h"
 
 
-void Get_PotentiometerValue(uint16_t value);
 
 #endif /* __APP_TASK_H */
