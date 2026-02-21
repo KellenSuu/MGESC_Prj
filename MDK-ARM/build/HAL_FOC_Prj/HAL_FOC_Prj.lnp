@@ -6,6 +6,7 @@
 .\build\HAL_FOC_Prj\.obj\__\APP\AppTask.o
 .\build\HAL_FOC_Prj\.obj\__\APP\Debug.o
 .\build\HAL_FOC_Prj\.obj\__\APP\HwIsr.o
+.\build\HAL_FOC_Prj\.obj\__\BSP\bsp_can.o
 .\build\HAL_FOC_Prj\.obj\__\BSP\bsp_flash_port.o
 .\build\HAL_FOC_Prj\.obj\__\BSP\bsp_key.o
 .\build\HAL_FOC_Prj\.obj\__\BSP\bsp_led.o

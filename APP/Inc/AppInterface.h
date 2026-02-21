@@ -15,6 +15,7 @@
 #include "adc.h"
 #include "tim.h"
 #include "spi.h"
+#include "fdcan.h"
 
 
 #include "fast_math.h"
@@ -26,6 +27,7 @@
 #include "mgesc_state.h"
 
 
+#include "bsp_can.h"
 #include "bsp_led.h"
 #include "bsp_key.h"
 #include "bsp_timer.h"

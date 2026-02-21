@@ -105,6 +105,7 @@ virtualFolder:
         - path: ../BSP/bsp_led.c
         - path: ../BSP/bsp_timer.c
         - path: ../BSP/bsp_ws2812.c
+        - path: ../BSP/bsp_can.c
       folders: []
     - name: LCD
       files:

@@ -75,6 +75,7 @@ void AppStateMachine_ProcessHwInitialization(void)
         LCD_BLK_Set(500);
 
 
+
         mgesc_state_set(&mgesc, MGESC_STATE_INIT);
     }
 
@@ -87,7 +88,7 @@ void AppStateMachine_ProcessHwInitialization(void)
         AppStateMachine_Request(APP_STATE_APP_INITIALIZATION);
     }
 }
-
+    uint8_t can_TxData[8] = {0};
 void AppStateMachine_ProcessApplicationInitialization(void)
 {
     float show_values[5] = {0.0f};
@@ -135,7 +136,15 @@ void AppStateMachine_ProcessApplicationInitialization(void)
                    TIMER_TYPE_SOFTWARE);
     BSP_Timer_Start(&soft_timer2);
 
-    mgesc.controller.open_loop_power_q = 1.0f;   //debug
+    mgesc.controller.open_loop_power_q = 3.0f;   //debug
+
+    
+
+    can_TxData[0] = 0xA5;
+    bsp_CAN_SendDataFrame(&hfdcan1, 0x200, can_TxData, 1);
+    bsp_CAN_SendDataFrame(&hfdcan1, 0x200, can_TxData, 1);
+    bsp_CAN_SendDataFrame(&hfdcan1, 0x200, can_TxData, 1);
+
 
     AppStateMachine_Request(APP_STATE_RUNNING);
 }
@@ -189,7 +198,6 @@ static void SoftTimer1_Callback(void *user_data)
     // RGB_LoopColor(6000);
 
     MgescState = mgesc_state_get();
-
 
     if (MgescState == MGESC_STATE_RUNNING)
     {

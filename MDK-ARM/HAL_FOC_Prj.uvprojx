@@ -10,9 +10,9 @@
       <TargetName>HAL_FOC_Prj</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pArmCC>6220000::V6.22::ARMCLANG</pArmCC>
-      <pCCUsed>6220000::V6.22::ARMCLANG</pCCUsed>
-      <uAC6>1</uAC6>
+      <pArmCC>5060960::V5.06 update 7 (build 960)::.\ARM_Compiler_5.06u7</pArmCC>
+      <pCCUsed>5060960::V5.06 update 7 (build 960)::.\ARM_Compiler_5.06u7</pCCUsed>
+      <uAC6>0</uAC6>
       <TargetOption>
         <TargetCommonOption>
           <Device>STM32G431RBTx</Device>
@@ -324,7 +324,7 @@
             <PlainCh>0</PlainCh>
             <Ropi>0</Ropi>
             <Rwpi>0</Rwpi>
-            <wLevel>3</wLevel>
+            <wLevel>2</wLevel>
             <uThumb>0</uThumb>
             <uSurpInc>0</uSurpInc>
             <uC99>1</uC99>
@@ -3439,6 +3439,11 @@
               <FileType>1</FileType>
               <FilePath>..\BSP\bsp_ws2812.c</FilePath>
             </File>
+            <File>
+              <FileName>bsp_can.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\bsp_can.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -3458,6 +3463,13 @@
         </Group>
         <Group>
           <GroupName>Identification</GroupName>
+          <Files>
+            <File>
+              <FileName>Identification.lib</FileName>
+              <FileType>4</FileType>
+              <FilePath>..\Identification\Identification.lib</FilePath>
+            </File>
+          </Files>
         </Group>
         <Group>
           <GroupName>MGESC</GroupName>
@@ -3496,6 +3508,11 @@
               <FileName>observer.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\MGESC\observer.c</FilePath>
+            </File>
+            <File>
+              <FileName>calibration.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\MGESC\calibration.c</FilePath>
             </File>
           </Files>
         </Group>

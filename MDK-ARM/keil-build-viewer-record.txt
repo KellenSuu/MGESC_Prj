@@ -1,76 +1,78 @@
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
-      1576          0          0          0        316          0   adc.o
-       262          0          0          0        204          0   appinterface.o
-       552          0          0          0         12          0   appstatemachine.o
-      1724          0          0          1        101          0   apptask.o
-       742          0          0          0          4          0   bsp_key.o
-       378          0          0          0          4          0   bsp_led.o
-       506          0          0          0          4          0   bsp_timer.o
-      1944          0          0          0          0          0   controller.o
-        94          0          0          0         40          0   cordic.o
-       108          0          0          0         36          0   crc.o
-       246          0          0          0         20          0   dac.o
-         8          0          0          0          0          0   debug.o
-       724          0         72          0          0          0   display.o
-       194          0          0          0          0          0   dma.o
-      1196          0          0          4          2          0   encoder.o
-       236          0       2052          0          0          0   fast_math.o
-       300          0          0          0        100          0   fdcan.o
-      2516          0          0          0          0          0   foc_calc.o
-       416          0          0          0          0          0   gpio.o
-       152          0          0          0          2          0   hwisr.o
-      1880          0      13300          0          0          0   lcd.o
-       234          0          0          4          0          0   main.o
-      3272          0          0          0        652          0   mgesc_task.o
-       722          0          0          0          0          0   observer.o
-       508          0          0          0        296          0   spi.o
+      1300          0          0          4        312          0   adc.o
+       180          0          0          0        204          0   appinterface.o
+       332          0          0          0         12          0   appstatemachine.o
+      1422          0          0         14         88          0   apptask.o
+       208          0          0          8          0          0   bsp_can.o
+       422          0          0          4          0          0   bsp_key.o
+       214          0          0          4          0          0   bsp_led.o
+       300          0          0          4          0          0   bsp_timer.o
+       688          0          0         20          0          0   calibration.o
+      1376          0          0          0          0          0   controller.o
+        80          0          0          0         40          0   cordic.o
+       100          0          0          0         36          0   crc.o
+       216          0          0          0         20          0   dac.o
+         4          0          0          0          0          0   debug.o
+       680          0          0          0          0          0   display.o
+       168          0          0          0          0          0   dma.o
+       834          0          0          6          0          0   encoder.o
+       180          0       2052          0          0          0   fast_math.o
+       260          0          0          0        100          0   fdcan.o
+      1932          0          0          0          0          0   foc_calc.o
+       364          0          0          0          0          0   gpio.o
+        74          0          0          6          0          0   hwisr.o
+      1290          0      14620          0          0          0   lcd.o
+       216          0          0          0          0          0   main.o
+      2808          0          0          8        644          0   mgesc_task.o
+       180          0          0          0          0          0   observer.o
+       444          0          0          0        296          0   spi.o
         64          0        472          0       1536          0   startup_stm32g431xx.o
-       288          0          0          8          4          0   stm32g4xx_hal.o
-      5520          0          0          0          0          0   stm32g4xx_hal_adc.o
-      4552          0          0          0          0          0   stm32g4xx_hal_adc_ex.o
-        94          0          0          0          0          0   stm32g4xx_hal_cordic.o
-       478          0          0          0          0          0   stm32g4xx_hal_cortex.o
-       204          0          0          0          0          0   stm32g4xx_hal_crc.o
-       234          0          0          0          0          0   stm32g4xx_hal_crc_ex.o
-      1158          0          0          0          0          0   stm32g4xx_hal_dac.o
-         8          0          0          0          0          0   stm32g4xx_hal_dac_ex.o
-      1572          0          0          0          0          0   stm32g4xx_hal_dma.o
-      1670          0          0          0          0          0   stm32g4xx_hal_fdcan.o
-      1018          0          0          0          0          0   stm32g4xx_hal_gpio.o
-        72          0          0          0          0          0   stm32g4xx_hal_msp.o
-      6234          0          0          0          0          0   stm32g4xx_hal_pcd.o
-       180          0          0          0          0          0   stm32g4xx_hal_pcd_ex.o
-       454          0          0          0          0          0   stm32g4xx_hal_pwr_ex.o
-      3276          0          0          0          0          0   stm32g4xx_hal_rcc.o
-      1114          0          0          0          0          0   stm32g4xx_hal_rcc_ex.o
-      1864          0          0          0          0          0   stm32g4xx_hal_spi.o
-      5448          0          0          0          0          0   stm32g4xx_hal_tim.o
-       678          0          0          0          0          0   stm32g4xx_hal_tim_ex.o
-      4148          0         24          0          0          0   stm32g4xx_hal_uart.o
-       562          0         16          0          0          0   stm32g4xx_hal_uart_ex.o
-       276          0          0          0          0          0   stm32g4xx_it.o
-      7048          0          0          0          0          0   stm32g4xx_ll_usb.o
-        18          0         24          4          0          0   system_stm32g4xx.o
-      2030          0          0          0        552          0   tim.o
-       492          0          0          0        340          0   usart.o
-       118          0          0          0        720          0   usb_device.o
-      1622          0          0        267          0          0   usbd_cdc.o
-       302          0          0         20       2048          0   usbd_cdc_if.o
-      1384          0          0          0       1276          0   usbd_conf.o
-      1366          0          0          0          0          0   usbd_core.o
-      3136          0          0          0          1          0   usbd_ctlreq.o
-       572          0         66         80        512          0   usbd_desc.o
-       232          0          0          0          0          0   usbd_ioreq.o
-       416          0          0          0          0          0   user_config.o
-       200          0          0          0       1026          0   vofa.o
+       194          0          0         12          0          0   stm32g4xx_hal.o
+      3448          0          0          0          0          0   stm32g4xx_hal_adc.o
+      2804          0          0          0          0          0   stm32g4xx_hal_adc_ex.o
+        52          0          0          0          0          0   stm32g4xx_hal_cordic.o
+       310          0          0          0          0          0   stm32g4xx_hal_cortex.o
+       132          0          0          0          0          0   stm32g4xx_hal_crc.o
+       112          0          0          0          0          0   stm32g4xx_hal_crc_ex.o
+       780          0          0          0          0          0   stm32g4xx_hal_dac.o
+         2          0          0          0          0          0   stm32g4xx_hal_dac_ex.o
+      1090          0          0          0          0          0   stm32g4xx_hal_dma.o
+      2230          0         16          0          0          0   stm32g4xx_hal_fdcan.o
+       514          0          0          0          0          0   stm32g4xx_hal_gpio.o
+        68          0          0          0          0          0   stm32g4xx_hal_msp.o
+      4372          0          0          0          0          0   stm32g4xx_hal_pcd.o
+       108          0          0          0          0          0   stm32g4xx_hal_pcd_ex.o
+       300          0          0          0          0          0   stm32g4xx_hal_pwr_ex.o
+      2260          0          0          0          0          0   stm32g4xx_hal_rcc.o
+       880          0          0          0          0          0   stm32g4xx_hal_rcc_ex.o
+      1320          0          0          0          0          0   stm32g4xx_hal_spi.o
+      3302          0          0          0          0          0   stm32g4xx_hal_tim.o
+       398          0          0          0          0          0   stm32g4xx_hal_tim_ex.o
+      2792          0         24          0          0          0   stm32g4xx_hal_uart.o
+       360          0         16          0          0          0   stm32g4xx_hal_uart_ex.o
+       268          0          0          0          0          0   stm32g4xx_it.o
+      4972          0          0          0          0          0   stm32g4xx_ll_usb.o
+        20          0         24          4          0          0   system_stm32g4xx.o
+      1656          0          0          0        552          0   tim.o
+       396          0          0          0        340          0   usart.o
+        76          0          0          0        720          0   usb_device.o
+      1002          0          0        271          0          0   usbd_cdc.o
+       148          0          0         20       2048          0   usbd_cdc_if.o
+       990          0          0          0       1276          0   usbd_conf.o
+       870          0          0          0          0          0   usbd_core.o
+      2216          0          0          1          0          0   usbd_ctlreq.o
+       386          0          0         82        512          0   usbd_desc.o
+       174          0          0          0          0          0   usbd_ioreq.o
+       640          0          0          0          0          0   user_config.o
+      3878          0       2052        184        456          0   Identification.lib
 Object Totals
 
 Memory Map of the image
 
 	Load Region LR_IROM1 
 
-		Execution Region ER_IROM1 (Exec base: 0x08000000, Size: 0x00019AB0, Max: 0x00020000, END)
+		Execution Region ER_IROM1 (Exec base: 0x08000000, Size: 0x00015760, Max: 0x00020000, END)
 
-		Execution Region RW_IRAM1 (Exec base: 0x20000000, Size: 0x00002848, Max: 0x00008000, END)
+		Execution Region RW_IRAM1 (Exec base: 0x20000000, Size: 0x000026E0, Max: 0x00008000, END)
 
 Image component sizes

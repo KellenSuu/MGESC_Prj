@@ -44,6 +44,7 @@
         "../APP/AppTask.c",
         "../APP/Debug.c",
         "../APP/HwIsr.c",
+        "../BSP/bsp_can.c",
         "../BSP/bsp_flash_port.c",
         "../BSP/bsp_key.c",
         "../BSP/bsp_led.c",
