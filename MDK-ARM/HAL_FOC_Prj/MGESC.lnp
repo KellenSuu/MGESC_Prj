@@ -77,7 +77,7 @@
 "hal_foc_prj\appsetupwizard.o"
 "hal_foc_prj\appstatemachine.o"
 "hal_foc_prj\apptask.o"
---strict --scatter "HAL_FOC_Prj\HAL_FOC_Prj.sct"
+--strict --scatter "HAL_FOC_Prj\MGESC.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers
---list ".\Listings\HAL_FOC_Prj.map" -o HAL_FOC_Prj\HAL_FOC_Prj.axf
+--list ".\Listings\MGESC.map" -o HAL_FOC_Prj\MGESC.axf

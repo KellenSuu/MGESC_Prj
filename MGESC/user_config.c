@@ -116,10 +116,10 @@ void motor_config_init(motor_config_typedef *tconfig)
     tconfig->inertia            = DEFAULT_INERTIA;
     tconfig->torque_constant    = DEFAULT_TORQUE_CONSTANT;
 
+    tconfig->current_ramp_rate  = DEFAULT_CURRENT_RAMP_RATE;
     tconfig->torque_ramp_rate   = DEFAULT_TORQUE_RAMP_RATE;
     tconfig->velocity_ramp_rate = DEFAULT_VELOCITY_RAMP_RATE * RPM_TO_RADPS;
     tconfig->position_ramp_rate = DEFAULT_POSITION_RAMP_RATE * M_2PI;
-    tconfig->current_ramp_rate  = DEFAULT_CURRENT_RAMP_RATE;
     
     tconfig->id_kp = CURRENT_BANDWIDTH * M_2PI * tconfig->motor_ld;
     tconfig->id_ki = CURRENT_BANDWIDTH * M_2PI * tconfig->motor_rs;

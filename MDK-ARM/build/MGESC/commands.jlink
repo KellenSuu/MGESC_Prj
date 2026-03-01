@@ -1,0 +1,6 @@
+r
+halt
+loadfile "c:\Users\Su\Desktop\MGESC_Prj\MDK-ARM\build\MGESC\MGESC.hex"
+r
+go
+exit

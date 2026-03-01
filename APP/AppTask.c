@@ -29,8 +29,9 @@ uint8_t ret = 0;
 int raw = 0;
 
 extern mgesc_motor_typedef mgesc;
-
 uint32_t adc_regular_buffer[ADC_REGULAR_BUFFER_SIZE] = {0.0f};
+
+uint8_t can_TxData[8] = {0};
 
 void AppStateMachine_ProcessBoot(void)
 {
@@ -88,7 +89,7 @@ void AppStateMachine_ProcessHwInitialization(void)
         AppStateMachine_Request(APP_STATE_APP_INITIALIZATION);
     }
 }
-    uint8_t can_TxData[8] = {0};
+
 void AppStateMachine_ProcessApplicationInitialization(void)
 {
     float show_values[5] = {0.0f};
@@ -183,8 +184,12 @@ static void SoftTimer1_Callback(void *user_data)
     adc_regular_raw_temp[6] = ADC1_RAW_NTC3_GET();
     adc_regular_raw_temp[7] = ADC1_RAW_NTC1_GET();
 
-    // ret = mt6816_read(&raw);
+    // mt6816_read(&raw);
     // vofa_send_data(0, raw);
+    // vofa_send_data(0, mgesc.encoder.mech_pos);
+    // vofa_send_data(1, mgesc.encoder.mech_rad);
+    // vofa_send_data(2, mgesc.encoder.mech_rpm);
+    // vofa_send_data(3, mgesc.encoder.mech_vel);
     // vofa_sendframetail();
 
     // RGB_LoopColor(6000);
@@ -205,14 +210,14 @@ static void SoftTimer1_Callback(void *user_data)
                 return;
             }
             speed = (CurrentPR - 500) / (4095.0f - 500.0f) * 2000.0f;
-            // mgesc_control_mode_set(&mgesc, CONTROL_MODE_CURRENT_OPENLOOP, speed);
+            mgesc_control_mode_set(&mgesc, CONTROL_MODE_CURRENT_OPENLOOP, speed);
 
-            mgesc_control_mode_set(&mgesc, CONTROL_MODE_CURRENT_OPENLOOP, can_fbmsg.target_current);
+            // mgesc_control_mode_set(&mgesc, CONTROL_MODE_VELOCITY_RAMP, can_fbmsg.target_current);
 
-            can_fbmsg.angle = mgesc.controller.open_loop_position;
-            can_fbmsg.rpm = mgesc.controller.open_loop_velocity;
-            can_fbmsg.current = mgesc.controller.open_loop_power_q;
-            can_fbmsg.fault_code = mgesc.mgesc_state;
+            // can_fbmsg.angle = mgesc.controller.open_loop_position;
+            // can_fbmsg.rpm = mgesc.controller.open_loop_velocity;
+            // can_fbmsg.current = mgesc.controller.open_loop_power_q;
+            // can_fbmsg.fault_code = mgesc.mgesc_state;
         }
         else
         {

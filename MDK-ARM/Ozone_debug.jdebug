@@ -26,15 +26,15 @@ void OnProjectLoad (void) {
   Project.SetHostIF ("USB", "30500890");
   Project.SetTargetIF ("SWD");
   Project.SetTIFSpeed ("8 MHz");
-  Project.AddPathSubstitute ("C:/Users/Su/Desktop/HAL_FOC_Prj/MDK-ARM", "$(ProjectDir)");
-  Project.AddPathSubstitute ("c:/users/su/desktop/hal_foc_prj/mdk-arm", "$(ProjectDir)");
+  Project.AddPathSubstitute ("C:/Users/Su/Desktop/MEESC_Prj/MDK-ARM", "$(ProjectDir)");
+  Project.AddPathSubstitute ("c:/users/su/desktop/mgesc_prj/mdk-arm", "$(ProjectDir)");
   Project.AddSvdFile ("$(InstallDir)/Config/CPU/Cortex-M4F.svd");
   Project.AddSvdFile ("C:/Users/Su/AppData/Local/Arm/Packs/Keil/STM32G4xx_DFP/2.0.0/CMSIS/SVD/STM32G431.svd");
   //
   // User settings
   //
   Edit.SysVar (VAR_HSS_SPEED, FREQ_10_KHZ);
-  File.Open ("$(ProjectDir)/build/HAL_FOC_Prj/HAL_FOC_Prj.elf");
+  File.Open ("$(ProjectDir)/build/MGESC/MGESC.elf");
 }
 
 /*********************************************************************

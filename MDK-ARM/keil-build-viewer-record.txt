@@ -2,8 +2,8 @@
       1300          0          0          4        312          0   adc.o
        180          0          0          0        204          0   appinterface.o
        332          0          0          0         12          0   appstatemachine.o
-      1422          0          0         14         88          0   apptask.o
-       208          0          0          8          0          0   bsp_can.o
+      1442          0          0         22         88          0   apptask.o
+       378          0          0          1         46          0   bsp_can.o
        422          0          0          4          0          0   bsp_key.o
        214          0          0          4          0          0   bsp_led.o
        300          0          0          4          0          0   bsp_timer.o
@@ -20,7 +20,7 @@
        260          0          0          0        100          0   fdcan.o
       1932          0          0          0          0          0   foc_calc.o
        364          0          0          0          0          0   gpio.o
-        74          0          0          6          0          0   hwisr.o
+       158          0          0          6          0          0   hwisr.o
       1290          0      14620          0          0          0   lcd.o
        216          0          0          0          0          0   main.o
       2808          0          0          8        644          0   mgesc_task.o
@@ -71,8 +71,8 @@ Memory Map of the image
 
 	Load Region LR_IROM1 
 
-		Execution Region ER_IROM1 (Exec base: 0x08000000, Size: 0x00015760, Max: 0x00020000, END)
+		Execution Region ER_IROM1 (Exec base: 0x08000000, Size: 0x00015870, Max: 0x00020000, END)
 
-		Execution Region RW_IRAM1 (Exec base: 0x20000000, Size: 0x000026E0, Max: 0x00008000, END)
+		Execution Region RW_IRAM1 (Exec base: 0x20000000, Size: 0x00002710, Max: 0x00008000, END)
 
 Image component sizes

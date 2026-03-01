@@ -1,6 +1,6 @@
 tool: AC5
-fileName: 'HAL_FOC_Prj.map'
-elfName: 'HAL_FOC_Prj.axf'
+fileName: 'MGESC.map'
+elfName: 'MGESC.axf'
 compilerName: 'ARM Compiler'
 compilerFullName: 'Component: ARM Compiler 5.06 update 7 (build 960)'
 compilerPath: 'D:\DevelopSW\Keil5\ARM\ARM_Compiler_5.06u7\bin\armcc.exe'

@@ -473,6 +473,7 @@ static int motor_sensor_position_sampling(mgesc_motor_typedef *tmgesc)
     switch (tmgesc->config.sensor_mode)
     {
     case SENSOR_MODE_OPENLOOP:
+        // res = sensor_absolute_read(tmgesc);
         // scvm_observer_updata(tmgesc);   // debug
         // flux_observer_updata(tmgesc);
         break;

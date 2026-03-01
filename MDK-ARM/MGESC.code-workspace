@@ -4,8 +4,6 @@
             "path": "."
         }
     ],
-    "settings": {
-        "C_Cpp.default.configurationProvider": ""
-    },
+    "settings": {},
     "extensions": {}
 }

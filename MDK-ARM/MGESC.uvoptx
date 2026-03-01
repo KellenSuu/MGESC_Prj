@@ -22,7 +22,7 @@
   </DaveTm>
 
   <Target>
-    <TargetName>HAL_FOC_Prj</TargetName>
+    <TargetName>MGESC</TargetName>
     <ToolsetNumber>0x4</ToolsetNumber>
     <ToolsetName>ARM-ADS</ToolsetName>
     <TargetOption>

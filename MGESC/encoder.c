@@ -108,22 +108,22 @@ int mt6816_read(int *raw)
 	uint16_t reg_data_04;
 
 	// --- 读取寄存器 0x03 (角度高位) ---
-// HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET);
-	SPI1_CS_GPIO_Port->BRR = (uint32_t)SPI1_CS_Pin;
+	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET);
+// SPI1_CS_GPIO_Port->BRR = (uint32_t)SPI1_CS_Pin;
 	ret = spi_polled_exchange(SPI1, reg_addr_03, &reg_data_03);
-// HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_SET);
-	SPI1_CS_GPIO_Port->BSRR = (uint32_t)SPI1_CS_Pin;
+	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_SET);
+// SPI1_CS_GPIO_Port->BSRR = (uint32_t)SPI1_CS_Pin;
 	if (ret < 0)
 		goto TIMEOUT;
 
 	spi_bb_delay(); // 等待芯片准备好下一帧数据
 
 	// --- 读取寄存器 0x04 (角度低位 + 状态位) ---
-// HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET);
-	SPI1_CS_GPIO_Port->BRR = (uint32_t)SPI1_CS_Pin;
+	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET);
+// SPI1_CS_GPIO_Port->BRR = (uint32_t)SPI1_CS_Pin;
 	ret = spi_polled_exchange(SPI1, reg_addr_04, &reg_data_04);
-// HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_SET);
-	SPI1_CS_GPIO_Port->BSRR = (uint32_t)SPI1_CS_Pin;
+	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_SET);
+// SPI1_CS_GPIO_Port->BSRR = (uint32_t)SPI1_CS_Pin;
 	if (ret < 0)
 		goto TIMEOUT;
 

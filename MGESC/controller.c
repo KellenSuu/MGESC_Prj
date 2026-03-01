@@ -96,7 +96,7 @@ float controller_loop(mgesc_motor_typedef *tmgesc, float mech_pos, float mech_ve
     float current_ref = 0.0f;
     if (tconfig->control_mode >= CONTROL_MODE_VELOCITY)
     {
-        // PI calc
+        // Velocity loop PI calc
         tcontroller->delta_vel = (set_vel - mech_vel);
         tcontroller->vel_prop = tcontroller->delta_vel * tconfig->velocity_kp;
         tcontroller->vel_int += (tconfig->velocity_ki * tcontroller->delta_vel * CURRENT_CONTROL_PERIOD);
