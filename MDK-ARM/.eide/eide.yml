@@ -603,10 +603,10 @@ targets:
         address: "0x8000000"
         bin: ""
         elFile: None
-        optionBytes: .eide/hal_foc_prj.st.option.bytes.ini
+        optionBytes: .eide/mgesc.st.option.bytes.ini
         otherCmds: ""
         proType: SWD
         resetMode: default
         runAfterProgram: true
         speed: 4000
-    uploader: JLink
+    uploader: STLink

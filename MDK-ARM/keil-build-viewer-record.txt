@@ -2,8 +2,8 @@
       1300          0          0          4        312          0   adc.o
        180          0          0          0        204          0   appinterface.o
        332          0          0          0         12          0   appstatemachine.o
-      1442          0          0         22         88          0   apptask.o
-       378          0          0          1         46          0   bsp_can.o
+      1362          0          0         28         88          0   apptask.o
+       272          0          0          1         46          0   bsp_can.o
        422          0          0          4          0          0   bsp_key.o
        214          0          0          4          0          0   bsp_led.o
        300          0          0          4          0          0   bsp_timer.o
@@ -15,14 +15,14 @@
          4          0          0          0          0          0   debug.o
        680          0          0          0          0          0   display.o
        168          0          0          0          0          0   dma.o
-       834          0          0          6          0          0   encoder.o
+       886          0          0         16          0          0   encoder.o
        180          0       2052          0          0          0   fast_math.o
        260          0          0          0        100          0   fdcan.o
-      1932          0          0          0          0          0   foc_calc.o
+      2064          0          0          0          0          0   foc_calc.o
        364          0          0          0          0          0   gpio.o
        158          0          0          6          0          0   hwisr.o
       1290          0      14620          0          0          0   lcd.o
-       216          0          0          0          0          0   main.o
+       212          0          0          0          0          0   main.o
       2808          0          0          8        644          0   mgesc_task.o
        180          0          0          0          0          0   observer.o
        444          0          0          0        296          0   spi.o
@@ -37,7 +37,7 @@
        780          0          0          0          0          0   stm32g4xx_hal_dac.o
          2          0          0          0          0          0   stm32g4xx_hal_dac_ex.o
       1090          0          0          0          0          0   stm32g4xx_hal_dma.o
-      2230          0         16          0          0          0   stm32g4xx_hal_fdcan.o
+      1734          0         16          0          0          0   stm32g4xx_hal_fdcan.o
        514          0          0          0          0          0   stm32g4xx_hal_gpio.o
         68          0          0          0          0          0   stm32g4xx_hal_msp.o
       4372          0          0          0          0          0   stm32g4xx_hal_pcd.o
@@ -63,7 +63,7 @@
       2216          0          0          1          0          0   usbd_ctlreq.o
        386          0          0         82        512          0   usbd_desc.o
        174          0          0          0          0          0   usbd_ioreq.o
-       640          0          0          0          0          0   user_config.o
+       636          0          0          0          0          0   user_config.o
       3878          0       2052        184        456          0   Identification.lib
 Object Totals
 
@@ -71,8 +71,8 @@ Memory Map of the image
 
 	Load Region LR_IROM1 
 
-		Execution Region ER_IROM1 (Exec base: 0x08000000, Size: 0x00015870, Max: 0x00020000, END)
+		Execution Region ER_IROM1 (Exec base: 0x08000000, Size: 0x00015678, Max: 0x00020000, END)
 
-		Execution Region RW_IRAM1 (Exec base: 0x20000000, Size: 0x00002710, Max: 0x00008000, END)
+		Execution Region RW_IRAM1 (Exec base: 0x20000000, Size: 0x00002720, Max: 0x00008000, END)
 
 Image component sizes

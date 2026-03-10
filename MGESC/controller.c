@@ -71,6 +71,7 @@ float controller_loop(mgesc_motor_typedef *tmgesc, float mech_pos, float mech_ve
         float delta_vel = tcontroller->input_velocity - tcontroller->setpoint_velocity;
         float step = CLAMP(delta_vel, -max_vel_step, max_vel_step);
         tcontroller->setpoint_velocity += step;
+            // tcontroller->setpoint_velocity = tcontroller->input_velocity;
     }
     break;
 

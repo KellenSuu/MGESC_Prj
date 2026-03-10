@@ -271,15 +271,15 @@ void foc_current_calc(mgesc_motor_typedef *tmgesc, float curr_d, float curr_q)
     tfoc->vq = tfoc->vq_prop + tfoc->vq_int;
 
     // d-q axis decoupling DQ轴解耦与前馈补偿
-    // float dec_vd = 0.0;
-    // float dec_vq = 0.0;
-    // float dec_bemf = 0.0;
-    // dec_vd = tfoc->phase_vel * tmgesc->config.motor_lq * tfoc->iq_filter;
-    // dec_vq = tfoc->phase_vel * tmgesc->config.motor_ld * tfoc->id_filter;
-    // dec_bemf = tfoc->phase_vel * tmgesc->config.motor_flux_linkage;
+    float dec_vd = 0.0;
+    float dec_vq = 0.0;
+    float dec_bemf = 0.0;
+    dec_vd = tfoc->phase_vel * tmgesc->config.motor_lq * tfoc->iq_filter;
+    dec_vq = tfoc->phase_vel * tmgesc->config.motor_ld * tfoc->id_filter;
+    dec_bemf = tfoc->phase_vel * tmgesc->config.motor_flux_linkage;
 
-    // tfoc->vd = tfoc->vd - (dec_vd * 0.6f);
-    // tfoc->vq = tfoc->vq + ((dec_vq + dec_bemf) * 0.6f);
+    tfoc->vd = tfoc->vd - (dec_vd * 0.6f);
+    tfoc->vq = tfoc->vq + ((dec_vq + dec_bemf) * 0.6f);
 
     // 矢量模值限幅：确保 Vd^2 + Vq^2 不超过母线电压限制
     utils_saturate_vector_2d((float *)&tfoc->vd, (float *)&tfoc->vq, max_v_mag);

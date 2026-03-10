@@ -1,13 +1,13 @@
 del *.bak /s
 del *.ddk /s
 del *.edk /s
-del *.lst /s
+:: del *.lst /s  :: ä¸å…è®¸åˆ é™¤listingsçš„æ–‡ä»¶ï¼Œbuild-viewerç”¨  
 del *.lnp /s
 del *.mpf /s
-del *.mpj /s
+del *.mpj /s    
 del *.obj /s
 del *.omf /s
-::del *.opt /s  ::²»ÔÊĞíÉ¾³ıJLINKµÄÉèÖÃ
+::del *.opt /s  ::ä¸å…è®¸åˆ é™¤JLINKçš„è®¾ç½®
 del *.plg /s
 del *.rpt /s
 del *.tmp /s
@@ -23,5 +23,5 @@ del JLinkLog.txt /s
 del *.iex /s
 del *.htm /s
 del *.sct /s
-del *.map /s
+:: del *.map /s 
 exit

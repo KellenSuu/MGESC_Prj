@@ -16,6 +16,7 @@
 uint16_t read_err_cnt = 0;
 static uint16_t reg_addr_03 = 0x8300; // MT6816 角度寄存器高 8 位地址 (Read 0x03)
 static uint16_t reg_addr_04 = 0x8400; // MT6816 角度寄存器低 8 位地址 (Read 0x04)
+static uint16_t reg_addr_05 = 0x8500;
 
 
 /**
@@ -24,6 +25,9 @@ static uint16_t reg_addr_04 = 0x8400; // MT6816 角度寄存器低 8 位地址 (
  */
 static void spi_bb_delay(void)
 {
+	__NOP();
+	__NOP();
+	__NOP();
 	__NOP();
 	__NOP();
 	__NOP();
@@ -94,6 +98,10 @@ static int spi_polled_exchange(SPI_TypeDef *pspi, uint16_t frame, uint16_t *data
 	}
 }
 
+uint16_t read_data;
+uint16_t reg_data_03;
+uint16_t reg_data_04;
+uint16_t reg_data_05;
 
 /**
  * @brief 读取 MT6816 编码器原始数据
@@ -103,43 +111,53 @@ static int spi_polled_exchange(SPI_TypeDef *pspi, uint16_t frame, uint16_t *data
 int mt6816_read(int *raw)
 {
 	int ret = 0;
-	uint16_t read_data;
-	uint16_t reg_data_03;
-	uint16_t reg_data_04;
+	read_data = 0;
 
-	// --- 读取寄存器 0x03 (角度高位) ---
+	// 读取寄存器 0x03
 	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET);
-// SPI1_CS_GPIO_Port->BRR = (uint32_t)SPI1_CS_Pin;
-	ret = spi_polled_exchange(SPI1, reg_addr_03, &reg_data_03);
+	SPI1->DR = reg_addr_03;
+	while (!(SPI1->SR & SPI_SR_RXNE));
+	reg_data_03 = SPI1->DR;
 	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_SET);
-// SPI1_CS_GPIO_Port->BSRR = (uint32_t)SPI1_CS_Pin;
+
 	if (ret < 0)
 		goto TIMEOUT;
 
 	spi_bb_delay(); // 等待芯片准备好下一帧数据
 
-	// --- 读取寄存器 0x04 (角度低位 + 状态位) ---
+	// 读寄存器 0x04
 	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET);
-// SPI1_CS_GPIO_Port->BRR = (uint32_t)SPI1_CS_Pin;
-	ret = spi_polled_exchange(SPI1, reg_addr_04, &reg_data_04);
+	SPI1->DR = reg_addr_04;
+	while (!(SPI1->SR & SPI_SR_RXNE));
+	reg_data_04 = SPI1->DR;
 	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_SET);
-// SPI1_CS_GPIO_Port->BSRR = (uint32_t)SPI1_CS_Pin;
+
 	if (ret < 0)
 		goto TIMEOUT;
 
-	// 拼接 16 位完整帧
-    read_data = (reg_data_03 << 8) + reg_data_04;
+	spi_bb_delay();
 
-    // 错误检查：Bit 1 是磁场过弱/过强标志
+	// 读寄存器 0x05
+	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_RESET);
+	SPI1->DR = reg_addr_05;
+	while (!(SPI1->SR & SPI_SR_RXNE));
+	reg_data_05 = SPI1->DR;
+	HAL_GPIO_WritePin(SPI1_CS_GPIO_Port, SPI1_CS_Pin, GPIO_PIN_SET);
+
+	if (ret < 0)
+		goto TIMEOUT;
+
+    read_data = ((reg_data_03 & 0x00FF) << 8) | (reg_data_04 & 0x00FF);
+
     if (reg_data_04 & 0x02)
         ret = -3;
-    // 奇偶校验：Bit 0 是校验位
+
+    // 奇偶校验
     if (spi_check_parity(read_data) == 1)
         ret = -2;
 
-    // 数据处理：MT6816 有效角度为前 14 位
     if (ret == 0)
-        *raw = (read_data >> 2);
+        *raw = read_data;
 
 	return ret;
 TIMEOUT:

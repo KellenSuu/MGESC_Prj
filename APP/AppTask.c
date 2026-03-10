@@ -167,7 +167,7 @@ void AppStateMachine_ProcessShutdown(void)
 
 float speed = 0.0f;
 uint16_t CurrentPR = 0;
-
+int ret1 = 0;
 /**
  * @brief
  * @param user_data
@@ -184,7 +184,7 @@ static void SoftTimer1_Callback(void *user_data)
     adc_regular_raw_temp[6] = ADC1_RAW_NTC3_GET();
     adc_regular_raw_temp[7] = ADC1_RAW_NTC1_GET();
 
-    // mt6816_read(&raw);
+    // ret1 = mt6816_read(&raw);
     // vofa_send_data(0, raw);
     // vofa_send_data(0, mgesc.encoder.mech_pos);
     // vofa_send_data(1, mgesc.encoder.mech_rad);
@@ -209,7 +209,7 @@ static void SoftTimer1_Callback(void *user_data)
             {
                 return;
             }
-            speed = (CurrentPR - 500) / (4095.0f - 500.0f) * 2000.0f;
+            speed = (CurrentPR - 500) / (4095.0f - 500.0f) * 3000.0f;
             mgesc_control_mode_set(&mgesc, CONTROL_MODE_CURRENT_OPENLOOP, speed);
 
             // mgesc_control_mode_set(&mgesc, CONTROL_MODE_VELOCITY_RAMP, can_fbmsg.target_current);

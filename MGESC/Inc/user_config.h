@@ -115,14 +115,14 @@
 #define DEFAULT_ENCODER_OFFSET              0
 #endif
 
-#define DEFAULT_MAX_CURRENR                 12.0f           // [A] 限制电流 
+#define DEFAULT_MAX_CURRENR                 10.0f           // [A] 限制电流 
 #define DEFAULT_MAX_VELOCITY                500.0f          // [RPM] 校准速度 
 #define DEFAULT_INERTIA                     2.3e-6f         // [Nm*m^2] 转动惯量 
 #define DEFAULT_TORQUE_CONSTANT             1.0f            // [Nm/A] 转矩常数 
 
 // default pi & acc
-#define DEFAULT_VEL_KP                      0.09f           // 
-#define DEFAULT_VEL_KI                      88.0f           // 
+#define DEFAULT_VEL_KP                      1.0f           // 
+#define DEFAULT_VEL_KI                      0.0f            // 
 #define DEFAULT_POS_KP                      0.5f            // 
 #define DEFAULT_TORQUE_RAMP_RATE            5.0f            // [Nm/s]
 #define DEFAULT_VELOCITY_RAMP_RATE          1000.0f         // [rad/s^2]
